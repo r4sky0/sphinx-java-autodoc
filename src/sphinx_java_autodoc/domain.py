@@ -201,20 +201,13 @@ class JavaDirective(SphinxDirective):
         sig["_toc_name"] = member_label(symbol) if member else owner.rpartition(".")[2]
         result = [desc]
         if "no-index" not in self.options:
-            target = anchor(symbol)
-            sig["ids"].append(target)
-            self.state.document.note_explicit_target(sig)
             domain = self.env.get_domain("java")
-            if domain.data["objects"].get(symbol):
-                LOGGER.warning(
-                    "Duplicate Java documentation for %s; use :no-index: on repeated excerpts.",
-                    symbol,
-                    location=self.get_location(),
-                    type="java",
-                    subtype="duplicate",
-                )
-            else:
-                domain.data["objects"][symbol] = (self.env.docname, target, role)
+            target = domain.register(
+                symbol, self.env.docname, role, self.get_location()
+            )
+            if target:
+                sig["ids"].append(target)
+                self.state.document.note_explicit_target(sig)
                 where = f" in {owner}" if member else ""
                 entry = f"{sig['_toc_name']} (Java {element.get('kind').replace('_', ' ')}{where})"
                 result.insert(
@@ -284,6 +277,7 @@ class AutoMember(JavaDirective):
     """One method, constructor or field, like autodoc's automethod and autoattribute."""
 
     required_arguments = 1
+    final_argument_whitespace = True
     option_spec = {"no-index": directives.flag}
 
     def run(self):
@@ -292,7 +286,7 @@ class AutoMember(JavaDirective):
         if element is None:
             self.missing("member", symbol, "member")
             return []
-        return self.describe(element)
+        return self.describe(element) if self.visible(element) else []
 
 
 class AutoPackage(JavaDirective):
@@ -306,7 +300,6 @@ class AutoPackage(JavaDirective):
             self.missing("package", package, "package")
             return []
         domain = self.env.get_domain("java")
-        target = anchor(package)
         # Javadoc's package pages open with this declaration; as an object description,
         # the package's notes and fields look like those of its types in every theme.
         desc = addnodes.desc(
@@ -316,14 +309,19 @@ class AutoPackage(JavaDirective):
             desctype="package",
             classes=["java", "package"],
         )
-        sig = addnodes.desc_signature("", "", ids=[target], fullname=package)
+        sig = addnodes.desc_signature("", "", fullname=package)
         sig += addnodes.desc_sig_keyword("package", "package")
         sig += addnodes.desc_sig_space()
         sig += addnodes.desc_name(package, package)
-        self.state.document.note_explicit_target(sig)
         desc += sig
         desc += addnodes.desc_content("", *documentation(element, self.get_location()))
-        domain.data["objects"][package] = (self.env.docname, target, "package")
+        target = domain.register(
+            package, self.env.docname, "package", self.get_location()
+        )
+        if not target:
+            return [desc]
+        sig["ids"].append(target)
+        self.state.document.note_explicit_target(sig)
         index = addnodes.index(
             entries=[("single", f"{package} (Java package)", target, "", None)]
         )
@@ -348,6 +346,8 @@ class AutoSummary(JavaDirective):
                 continue
             element = self.lookup(symbol)
             if element is not None:
+                if not self.visible(element):
+                    continue
                 label = summary_label(element)
             elif symbol in PACKAGES:
                 element, label = PACKAGES[symbol], symbol
@@ -419,20 +419,30 @@ class JavaDomain(Domain):
             k: v for k, v in self.data["objects"].items() if v[0] != docname
         }
 
+    def register(self, symbol, docname, kind, location):
+        if symbol in self.data["objects"]:
+            self.data["duplicates"] = True
+            LOGGER.warning(
+                "Duplicate Java documentation for %s. %s",
+                symbol,
+                "Declare each package once."
+                if kind == "package"
+                else "Use :no-index: on repeated excerpts.",
+                location=location,
+                type="java",
+                subtype="duplicate",
+            )
+            return None
+        target = anchor(symbol)
+        self.data["objects"][symbol] = (docname, target, kind)
+        return target
+
     def merge_domaindata(self, docnames, otherdata):
-        for symbol, value in otherdata["objects"].items():
-            if value[0] in docnames:
-                if (
-                    symbol in self.data["objects"]
-                    and self.data["objects"][symbol] != value
-                ):
-                    LOGGER.warning(
-                        "Duplicate Java documentation for %s.",
-                        symbol,
-                        type="java",
-                        subtype="duplicate",
-                    )
-                self.data["objects"][symbol] = value
+        if otherdata.get("duplicates"):
+            self.data["duplicates"] = True
+        for symbol, (docname, _, kind) in otherdata["objects"].items():
+            if docname in docnames:
+                self.register(symbol, docname, kind, docname)
 
     def get_objects(self):
         for symbol, (docname, target, kind) in sorted(self.data["objects"].items()):
@@ -446,7 +456,11 @@ class JavaDomain(Domain):
         target = canonical(target)
         objects = self.data["objects"]
         # Only member names can omit their parameter list.
-        if target not in objects and "#" in target and "(" not in target:
+        if (
+            (typ == "method" or (typ == "obj" and target not in objects))
+            and "#" in target
+            and "(" not in target
+        ):
             matches = [key for key in objects if key.startswith(target + "(")]
             if len(matches) == 1:
                 target = matches[0]
@@ -465,7 +479,9 @@ class JavaDomain(Domain):
                 return None
             return make_refnode(builder, fromdocname, docname, ident, contnode, target)
         metadata = node.get("java:external") or REFERENCES.get(target, {})
-        url = external_url(target, spelling, metadata, env.config.java_external_javadoc)
+        url = external_url(
+            target, spelling, metadata, env.config.java_external_javadoc, role=typ
+        )
         return nodes.reference("", "", contnode, refuri=url) if url else None
 
     def resolve_any_xref(self, env, fromdocname, builder, target, node, contnode):

@@ -82,7 +82,9 @@ def prepare(app):
 
 def outdated(app, env, added, changed, removed):
     # Roles and missing-type directives also depend on the complete Java model.
-    return sorted(env.found_docs - removed) if app._java_changed else []
+    # After duplicate declarations, either page may become the sole link target.
+    duplicates = env.get_domain("java").data.pop("duplicates", False)
+    return sorted(env.found_docs - removed) if app._java_changed or duplicates else []
 
 
 def add_static_path(app):
@@ -116,7 +118,7 @@ def setup(app):
     app.connect("missing-reference", quiet_reference, priority=900)
     return {
         "version": VERSION,
-        "env_version": 4,
+        "env_version": 5,
         "parallel_read_safe": True,
         "parallel_write_safe": True,
     }

@@ -84,7 +84,7 @@ Other directives work the same way:
 
 .. code-block:: rst
 
-   .. java:automethod:: com.example.Widget#find(java.lang.String,int)
+   .. java:automethod:: com.example.Widget#find(java.lang.String, int)
    .. java:autofield:: com.example.Widget#LABEL
    .. java:autopackage:: com.example
 
@@ -95,6 +95,10 @@ Other directives work the same way:
       com.example.Widget#find(java.lang.String,int)
 
 ``java:autopackage`` renders the ``package-info.java`` comment.
+Declare each package once, including packages with generated pages. Duplicate
+declarations trigger a ``java.duplicate`` warning. Sphinx rereads all pages on the
+next build so links follow the remaining declaration.
+
 ``java:autosummary`` lists each entry with a link and its first sentence; unknown
 entries warn as ``java.summary``. As in Javadoc, members are listed with their
 declared parameters, and methods and fields get a column with their modifiers and
@@ -105,13 +109,17 @@ What gets documented
 
 - Private and package-private declarations are never shown, and ``@hidden``
   declarations are omitted. ``public`` visibility also omits public types nested in
-  protected types.
+  protected types. The same visibility rules apply to ``java:automethod``,
+  ``java:autofield`` and individual entries in ``java:autosummary``.
 - Only declared members are listed. An overriding method inherits its ancestor's
   comment; other inherited methods stay on the declaring type's page.
 - As in Javadoc, an overriding method notes what it implements or overrides:
   "Specified by: ``convert`` in interface ``Transformer``", or "Overrides:
   ``hashCode`` in class ``Object``".
 - Nested types get their own pages.
+- Java references preserve the exact Unicode spelling from the source. When
+  Unicode normalization would change a package or type name, generated filenames
+  escape its non-ASCII characters so distinct declarations keep separate pages.
 - Signatures show only ``@Documented`` annotations, as the standard doclet does, so
   ``@Override`` and ``@SuppressWarnings`` are left out.
 
@@ -132,8 +140,9 @@ or short-name guessing. Parameters are erased, fully qualified types, with ``[]`
 for varargs; constructors are ``<init>``. Roles, ``java:auto*`` arguments,
 ``java:autosummary`` lines and ``:members:``/``:exclude-members:`` entries all
 ignore spaces and accept ``...`` for ``[]``, so ``find(java.lang.String, int)``
-works too. A method without a parameter list resolves only when it has one
-overload; otherwise it warns. References inside Java
+works too. If a method has multiple overloads, omitting the parameter list
+produces a warning. If a field and method share a name, use ``java:field`` or
+``java:method`` to select the declaration. References inside Java
 comments are resolved by the compiler as usual.
 
 .. _source-links:
@@ -180,6 +189,7 @@ Map package prefixes to Javadoc roots; the longest prefix wins:
 ``{module}`` becomes the referenced module, such as ``java.base``. Links use the
 Javadoc 9+ URL structure; Javadoc 8 anchors are not supported. URLs are built
 without fetching or checking the remote site.
+The ``java:package`` role links to the package's ``package-summary.html`` page.
 
 A role takes the module and location from the extracted model when the symbol
 appears there: in a comment link, a documented exception or a signature. Other
