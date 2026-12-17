@@ -95,6 +95,10 @@ Other directives work the same way:
       com.example.Widget#find(java.lang.String,int)
 
 ``java:autopackage`` renders the ``package-info.java`` comment.
+Declare each package once, including packages with generated pages. Duplicate
+declarations trigger a ``java.duplicate`` warning. Sphinx rereads all pages on the
+next build so links follow the remaining declaration.
+
 ``java:autosummary`` lists each entry with a link and its first sentence; unknown
 entries warn as ``java.summary``. As in Javadoc, members are listed with their
 declared parameters, and methods and fields get a column with their modifiers and
@@ -105,13 +109,17 @@ What gets documented
 
 - Private and package-private declarations are never shown, and ``@hidden``
   declarations are omitted. ``public`` visibility also omits public types nested in
-  protected types.
+  protected types. The same visibility rules apply to ``java:automethod``,
+  ``java:autofield`` and individual entries in ``java:autosummary``.
 - Only declared members are listed. An overriding method inherits its ancestor's
   comment; other inherited methods stay on the declaring type's page.
 - As in Javadoc, an overriding method notes what it implements or overrides:
   "Specified by: ``convert`` in interface ``Transformer``", or "Overrides:
   ``hashCode`` in class ``Object``".
 - Nested types get their own pages.
+- Java references preserve the exact Unicode spelling from the source. When
+  Unicode normalization would change a package or type name, generated filenames
+  escape its non-ASCII characters so distinct declarations keep separate pages.
 - Signatures show only ``@Documented`` annotations, as the standard doclet does, so
   ``@Override`` and ``@SuppressWarnings`` are left out.
 

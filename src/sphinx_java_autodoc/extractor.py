@@ -15,11 +15,10 @@ import xml.etree.ElementTree as ET
 
 from sphinx.errors import ExtensionError
 
-from .model import Model, read_model
+from .model import Model, qualified_name, read_model
 
 VERSION = "0.7.0"  # x-release-please-version
 DOCLET = Path(__file__).parent / "java" / "SphinxDoclet.java"
-PACKAGE = re.compile(r"[^\W\d]\w*(?:\.[^\W\d]\w*)*")
 # The JVM announces options from variables such as JAVA_TOOL_OPTIONS on stderr.
 JVM_NOTICE = re.compile(r"(NOTE: )?Picked up \w+:")
 
@@ -86,7 +85,7 @@ def extract(
     lookup = [p.resolve() for p in sourcepath or []]
     excluded = sorted(set(exclude_packages or []))
     for name in excluded:
-        if not PACKAGE.fullmatch(name):
+        if not qualified_name(name):
             raise ExtensionError(
                 f"Java autodoc: excluded package is not a package name: {name!r}"
             )

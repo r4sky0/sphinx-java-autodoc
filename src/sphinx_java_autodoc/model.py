@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 import re
 from typing import NamedTuple
+import unicodedata
 import xml.etree.ElementTree as ET
 
 from sphinx.errors import ExtensionError
@@ -37,6 +38,23 @@ class Model(NamedTuple):
     fingerprint: str
 
 
+def identifier(name: str) -> bool:
+    """Java names can include currency symbols, connectors and combining marks."""
+    if name.isascii():
+        return name.replace("$", "_").isidentifier()
+    for index, char in enumerate(name):
+        category = unicodedata.category(char)
+        if category.startswith("L") or category in {"Nl", "Sc", "Pc"}:
+            continue
+        if not index or not (char.isdecimal() or category in {"Mn", "Mc"}):
+            return False
+    return True
+
+
+def qualified_name(name: str) -> bool:
+    return all(identifier(part) for part in name.split("."))
+
+
 def read_model(path: Path) -> ET.Element:
     """Validates XML schema 1 at the process boundary and returns its root."""
     try:
@@ -49,8 +67,7 @@ def read_model(path: Path) -> ET.Element:
                 "expected API XML schema 1; regenerate with sphinx-java-autodoc"
             )
         packages = [p.get("name") for p in root.findall("package")]
-        qualified = r"[\w$]+(?:\.[\w$]+)*"
-        if any(p is None or (p and not re.fullmatch(qualified, p)) for p in packages):
+        if any(p is None or (p and not qualified_name(p)) for p in packages):
             raise ValueError("invalid package name")
         if len(set(packages)) != len(packages):
             raise ValueError("duplicate package")
@@ -87,7 +104,7 @@ def read_model(path: Path) -> ET.Element:
                     raise ValueError(f"invalid type kind {kind!r}")
                 local = symbol.removeprefix(package + ".") if package else symbol
                 if (
-                    not re.fullmatch(qualified, local)
+                    not qualified_name(local)
                     or local.rsplit(".", 1)[-1] != name
                     or (package and not symbol.startswith(package + "."))
                 ):
@@ -100,20 +117,27 @@ def read_model(path: Path) -> ET.Element:
                     raise ValueError(f"invalid member owner for {symbol!r}")
                 suffix = symbol.split("#", 1)[1]
                 if kind in {"method", "constructor"}:
-                    parameter = qualified + r"(?:\[\])*"
-                    pattern = (
-                        re.escape(name) + rf"\((?:{parameter}(?:,{parameter})*)?\)"
-                    )
-                    valid = re.fullmatch(pattern, suffix) and (
-                        name == "<init>"
-                        if kind == "constructor"
-                        else re.fullmatch(r"[\w$]+", name)
+                    match = re.fullmatch(re.escape(name) + r"\((.*)\)", suffix)
+                    valid = (
+                        match
+                        and (
+                            not match[1]
+                            or all(
+                                qualified_name(re.sub(r"(?:\[\])+$", "", param))
+                                for param in match[1].split(",")
+                            )
+                        )
+                        and (
+                            name == "<init>"
+                            if kind == "constructor"
+                            else identifier(name)
+                        )
                     )
                 else:
                     valid = (
                         kind in {"field", "enum_constant", "record_component"}
                         and suffix == name
-                        and re.fullmatch(r"[\w$]+", name)
+                        and identifier(name)
                     )
                 if not valid:
                     raise ValueError(f"invalid member identity or kind for {symbol!r}")
@@ -130,9 +154,7 @@ def read_model(path: Path) -> ET.Element:
                         raise ValueError("invalid signature parameter list")
                 elif token.tag not in tokens or len(token):
                     raise ValueError(f"invalid signature token {token.tag!r}")
-                elif token.tag == "r" and not re.fullmatch(
-                    qualified, token.get("target", "")
-                ):
+                elif token.tag == "r" and not qualified_name(token.get("target", "")):
                     raise ValueError("invalid signature type reference")
         return root
     except (OSError, ET.ParseError, ValueError) as exc:

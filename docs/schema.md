@@ -7,6 +7,8 @@ missing required declaration attributes or `sig` are rejected. Declaration kinds
 names/signatures, package membership, and member IDs belonging to their enclosing
 type are validated before rendering. The file is generated input,
 not a general XML document interchange service. No external entities are fetched.
+Names and IDs preserve the compiler's Unicode spelling, including combining
+marks after the first character of an identifier.
 
 - `package`: `name`, followed by `doc`.
 - `type`: required `id`, `name`, `kind`, `package`, `visibility`;

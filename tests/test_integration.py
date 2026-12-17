@@ -968,7 +968,7 @@ def test_public_visibility_accounts_for_enclosing_types(tmp_path):
     source = tmp_path / "Outer.java"
     source.write_text("""public class Outer {
     protected static class Extension {
-        public static class Nested { public int value; }
+        public static class Nested { public int value; public void run() {} }
     }
 }
 """)
@@ -985,8 +985,11 @@ def test_public_visibility_accounts_for_enclosing_types(tmp_path):
     )
     (docs / "index.rst").write_text(
         "Public API\n==========\n\n.. java:autoclass:: Outer.Extension.Nested\n   :members:\n"
+        "\n.. java:autofield:: Outer.Extension.Nested#value\n"
+        "\n.. java:automethod:: Outer.Extension.Nested#run()\n"
+        "\n.. java:autosummary::\n\n   Outer.Extension.Nested\n   Outer.Extension.Nested#value\n"
     )
-    build(docs, tmp_path / "out")
+    build(docs, tmp_path / "out", "-n")
     assert "Outer.Extension.Nested" not in (tmp_path / "out/index.html").read_text()
 
 
@@ -1096,3 +1099,42 @@ def test_valueless_html_attributes_do_not_abort_extraction(tmp_path):
     start = element(root, "Compact").find("doc/part/start[@name='ul']")
     assert start.find("attr").get("name") == "compact"
     assert not start.find("attr").text
+
+
+@pytest.mark.parametrize("workers", ["1", "2"])
+@pytest.mark.parametrize("removed", ["first", "second"])
+def test_duplicate_packages_recover_incrementally(tmp_path, workers, removed):
+    path = tmp_path / "api.xml"
+    path.write_text('<api schema="1"><package name="demo"/></api>')
+    docs = project(
+        tmp_path, extra=f"java_sources=[]\njava_model={str(path)!r}\njava_generate=''\n"
+    )
+    out = tmp_path / "out"
+    (docs / "index.rst").write_text(
+        "API\n===\n\n:java:package:`demo`\n\n.. toctree::\n\n   first\n   second\n"
+    )
+    for name in ("first", "second"):
+        (docs / f"{name}.rst").write_text(
+            "Package\n=======\n\n.. java:autopackage:: demo\n"
+        )
+    log = build(docs, out, "-j", workers, success=False)
+    assert "java.duplicate" in log
+    (docs / f"{removed}.rst").write_text("Other\n=====\n")
+    build(docs, out, "-j", workers)
+    remaining = "second" if removed == "first" else "first"
+    assert f"{remaining}.html#java:demo" in (out / "index.html").read_text()
+
+
+def test_combining_marks_in_java_identifiers(tmp_path):
+    source = tmp_path / "Words.java"
+    source.write_text(
+        "package cafe\u0301; public class Words {"
+        "public static class Te\u0301a {}"
+        "public void serve\u03012(Te\u0301a[] cups) {} }"
+    )
+    docs = project(tmp_path, source)
+    (docs / "index.rst").write_text("API\n===\n\n.. toctree::\n\n   api/index\n")
+    out = tmp_path / "html"
+    build(docs, out)
+    page = next((out / "api").glob("type-*.Words.html"))
+    assert "serve\u03012(cafe\u0301.Words.Te\u0301a[])" in page.read_text()
