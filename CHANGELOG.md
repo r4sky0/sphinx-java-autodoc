@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.1](https://github.com/r4sky0/sphinx-java-autodoc/compare/v0.7.0...v0.7.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* respect Java visibility, recover duplicate links and preserve Unicode names ([#88](https://github.com/r4sky0/sphinx-java-autodoc/issues/88)) ([4051676](https://github.com/r4sky0/sphinx-java-autodoc/commit/4051676959fe1e5689ba0d7c638feeea5d8f3881))
+
 ## [0.7.0](https://github.com/r4sky0/sphinx-java-autodoc/compare/v0.6.0...v0.7.0) (2026-11-11)
 
 
