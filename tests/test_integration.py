@@ -1130,11 +1130,13 @@ def test_combining_marks_in_java_identifiers(tmp_path):
     source.write_text(
         "package cafe\u0301; public class Words {"
         "public static class Te\u0301a {}"
-        "public void serve\u03012(Te\u0301a[] cups) {} }"
+        "public void serve\u03012(Te\u0301a[] cups) {} }",
+        encoding="utf-8",
     )
     docs = project(tmp_path, source)
     (docs / "index.rst").write_text("API\n===\n\n.. toctree::\n\n   api/index\n")
     out = tmp_path / "html"
     build(docs, out)
     page = next((out / "api").glob("type-*.Words.html"))
-    assert "serve\u03012(cafe\u0301.Words.Te\u0301a[])" in page.read_text()
+    html = page.read_text(encoding="utf-8")
+    assert "serve\u03012(cafe\u0301.Words.Te\u0301a[])" in html
