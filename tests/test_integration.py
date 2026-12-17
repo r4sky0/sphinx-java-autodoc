@@ -494,6 +494,8 @@ def test_member_spellings_are_normalised_in_every_directive(tmp_path):
             "   :exclude-members: convert( int )\n   :no-index:\n"
             "\n.. java:autosummary::\n\n"
             "   demo.Widget#combine(int[][], java.lang.String...)\n"
+            "\n.. java:automethod:: demo.Widget#combine(int[][], java.lang.String...)\n"
+            "   :no-index:\n"
         )
     build(docs, tmp_path / "out")
     html = (tmp_path / "out/index.html").read_text()
@@ -844,7 +846,7 @@ public class Trap extends AbstractProcessor {
     assert element(root, "Application").get("kind") == "class"
 
 
-def test_manual_external_role_preserves_varargs(tmp_path):
+def test_manual_external_roles(tmp_path):
     docs = tmp_path / "docs"
     docs.mkdir()
     (docs / "conf.py").write_text(
@@ -852,12 +854,15 @@ def test_manual_external_role_preserves_varargs(tmp_path):
     )
     (docs / "index.rst").write_text(
         "External\n========\n\n:java:method:`vendor.Service#consume(java.lang.String...)`\n"
+        "\n:java:package:`vendor.api`\n"
     )
     build(docs, tmp_path / "out")
+    html = (tmp_path / "out/index.html").read_text()
     assert (
         "https://example.test/api/vendor/Service.html#consume(java.lang.String...)"
-        in (tmp_path / "out/index.html").read_text()
+        in html
     )
+    assert "https://example.test/api/vendor/api/package-summary.html" in html
 
 
 def test_manual_role_uses_signature_metadata(tmp_path):
@@ -1125,10 +1130,27 @@ def test_duplicate_packages_recover_incrementally(tmp_path, workers, removed):
     assert f"{remaining}.html#java:demo" in (out / "index.html").read_text()
 
 
+def test_field_and_method_with_the_same_name(tmp_path):
+    source = tmp_path / "Pair.java"
+    source.write_text(
+        "public class Pair { public int size; public int size() { return size; } }"
+    )
+    docs = project(tmp_path, source)
+    (docs / "index.rst").write_text(
+        "API\n===\n\n.. toctree::\n\n   api/index\n\n"
+        ":java:field:`Pair#size` and :java:method:`Pair#size`\n"
+    )
+    build(docs, tmp_path / "html")
+    html = (tmp_path / "html/index.html").read_text()
+    assert 'href="api/type-Pair.html#java:Pair-size"' in html
+    assert 'href="api/type-Pair.html#java:Pair-size()"' in html
+
+
 def test_combining_marks_in_java_identifiers(tmp_path):
     source = tmp_path / "Words.java"
     source.write_text(
         "package cafe\u0301; public class Words {"
+        "public static class 顧客情報 {}"
         "public static class Te\u0301a {}"
         "public void serve\u03012(Te\u0301a[] cups) {} }",
         encoding="utf-8",

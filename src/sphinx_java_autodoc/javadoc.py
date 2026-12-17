@@ -17,7 +17,12 @@ def check_mapping(mapping: dict[str, str]) -> None:
 
 
 def external_url(
-    target: str, spelling: str, metadata: dict[str, str], mapping: dict[str, str]
+    target: str,
+    spelling: str,
+    metadata: dict[str, str],
+    mapping: dict[str, str],
+    *,
+    role: str = "obj",
 ) -> str | None:
     """The Javadoc URL for a canonical ``target`` under the longest matching prefix.
 
@@ -32,9 +37,12 @@ def external_url(
             path = metadata["path"]
             fragment = metadata.get("fragment", "")
             base = base.replace("{module}", metadata.get("module", ""))
+        elif "{module}" in base:
+            continue
+        elif role == "package":
+            path = target.replace(".", "/") + "/package-summary.html"
+            fragment = ""
         else:
-            if "{module}" in base:
-                continue
             owner, _, fragment = spelling.partition("#")
             names = owner.split(".")
             # By Java naming convention, the type starts at the first capitalized name.

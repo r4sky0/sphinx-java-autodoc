@@ -277,6 +277,7 @@ class AutoMember(JavaDirective):
     """One method, constructor or field, like autodoc's automethod and autoattribute."""
 
     required_arguments = 1
+    final_argument_whitespace = True
     option_spec = {"no-index": directives.flag}
 
     def run(self):
@@ -455,7 +456,11 @@ class JavaDomain(Domain):
         target = canonical(target)
         objects = self.data["objects"]
         # Only member names can omit their parameter list.
-        if target not in objects and "#" in target and "(" not in target:
+        if (
+            (typ == "method" or (typ == "obj" and target not in objects))
+            and "#" in target
+            and "(" not in target
+        ):
             matches = [key for key in objects if key.startswith(target + "(")]
             if len(matches) == 1:
                 target = matches[0]
@@ -474,7 +479,9 @@ class JavaDomain(Domain):
                 return None
             return make_refnode(builder, fromdocname, docname, ident, contnode, target)
         metadata = node.get("java:external") or REFERENCES.get(target, {})
-        url = external_url(target, spelling, metadata, env.config.java_external_javadoc)
+        url = external_url(
+            target, spelling, metadata, env.config.java_external_javadoc, role=typ
+        )
         return nodes.reference("", "", contnode, refuri=url) if url else None
 
     def resolve_any_xref(self, env, fromdocname, builder, target, node, contnode):

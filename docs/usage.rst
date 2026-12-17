@@ -84,7 +84,7 @@ Other directives work the same way:
 
 .. code-block:: rst
 
-   .. java:automethod:: com.example.Widget#find(java.lang.String,int)
+   .. java:automethod:: com.example.Widget#find(java.lang.String, int)
    .. java:autofield:: com.example.Widget#LABEL
    .. java:autopackage:: com.example
 
@@ -140,8 +140,9 @@ or short-name guessing. Parameters are erased, fully qualified types, with ``[]`
 for varargs; constructors are ``<init>``. Roles, ``java:auto*`` arguments,
 ``java:autosummary`` lines and ``:members:``/``:exclude-members:`` entries all
 ignore spaces and accept ``...`` for ``[]``, so ``find(java.lang.String, int)``
-works too. A method without a parameter list resolves only when it has one
-overload; otherwise it warns. References inside Java
+works too. If a method has multiple overloads, omitting the parameter list
+produces a warning. If a field and method share a name, use ``java:field`` or
+``java:method`` to select the declaration. References inside Java
 comments are resolved by the compiler as usual.
 
 .. _source-links:
@@ -188,6 +189,7 @@ Map package prefixes to Javadoc roots; the longest prefix wins:
 ``{module}`` becomes the referenced module, such as ``java.base``. Links use the
 Javadoc 9+ URL structure; Javadoc 8 anchors are not supported. URLs are built
 without fetching or checking the remote site.
+The ``java:package`` role links to the package's ``package-summary.html`` page.
 
 A role takes the module and location from the extracted model when the symbol
 appears there: in a comment link, a documented exception or a signature. Other
