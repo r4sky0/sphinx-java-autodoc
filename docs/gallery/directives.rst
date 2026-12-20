@@ -1,15 +1,38 @@
 Directives in your own pages
 ============================
 
-Generated pages are optional. These directives put Java documentation anywhere in a
-handwritten page. Each example shows the reStructuredText and its result. See
-:doc:`../usage` for every option.
+These reStructuredText directives embed Java documentation in your guides.
+Use ``:no-index:`` for declarations with generated pages.
+See :doc:`../usage` for all options.
+
+A single member
+---------------
+
+Specify ``int`` to select the integer overload of ``convert``.
+
+.. code-block:: rst
+
+   .. java:automethod:: demo.Widget#convert(int)
+      :no-index:
+
+.. java:automethod:: demo.Widget#convert(int)
+   :no-index:
+
+Use ``java:autofield`` for constants.
+
+.. code-block:: rst
+
+   .. java:autofield:: demo.Widget#LABEL
+      :no-index:
+
+.. java:autofield:: demo.Widget#LABEL
+   :no-index:
 
 A type with selected members
 ----------------------------
 
-``:members:`` takes entries separated by semicolons, so overloads can include their
-parameter types. A bare name selects every overload.
+Separate ``:members:`` entries with semicolons. A bare name selects
+every overload.
 
 .. code-block:: rst
 
@@ -18,17 +41,23 @@ parameter types. A bare name selects every overload.
       :visibility: public
       :no-index:
 
-.. java:autoclass:: demo.Widget
-   :members: convert(int); LABEL; count
-   :visibility: public
-   :no-index:
+``:visibility: public`` includes ``LABEL`` and ``convert(int)`` but excludes
+the protected ``count`` field.
 
-``count`` is protected, so ``:visibility: public`` leaves it out.
+.. dropdown:: Show Widget with its selected public members
 
-All members but some
---------------------
+   .. java:autoclass:: demo.Widget
+      :members: convert(int); LABEL; count
+      :visibility: public
+      :no-index:
 
-An empty ``:members:`` selects every member; ``:exclude-members:`` removes some.
+.. _all-members-but-some:
+
+Exclude generated methods
+-------------------------
+
+An empty ``:members:`` selects all members. Exclude ``values`` and ``valueOf``
+to show only declarations from ``Mode.java``.
 
 .. code-block:: rst
 
@@ -42,22 +71,10 @@ An empty ``:members:`` selects every member; ``:exclude-members:`` removes some.
    :exclude-members: values; valueOf
    :no-index:
 
-A single member
----------------
-
-.. code-block:: rst
-
-   .. java:autofield:: demo.Widget#LABEL
-      :no-index:
-
-.. java:autofield:: demo.Widget#LABEL
-   :no-index:
-
 A summary table
 ---------------
 
-``java:autosummary`` lists packages, types or members with links and their first
-sentences, like ``sphinx.ext.autosummary``.
+``java:autosummary`` pairs each link with the first sentence of its Javadoc.
 
 .. code-block:: rst
 
@@ -78,9 +95,14 @@ sentences, like ``sphinx.ext.autosummary``.
 Package documentation
 ---------------------
 
-``java:autopackage`` renders the comment in ``package-info.java``. The generated
-:java:package:`demo` page uses it.
+``java:autopackage`` renders the comment in ``package-info.java``.
+
+.. literalinclude:: ../../examples/standalone/src/demo/package-info.java
+   :language: java
 
 .. code-block:: rst
 
    .. java:autopackage:: demo
+
+See the :java:package:`demo` page. Use this directive once per package,
+including generated pages.

@@ -16,7 +16,7 @@ JDK compiler APIs and renders them as native Sphinx content:
 
 Extraction never runs application classes or annotation processors, and never
 downloads Java dependencies. See the
-[Apache Commons Lang example](https://r4sky0.github.io/sphinx-java-autodoc/showcase/commons-lang/alabaster/)
+[Apache Commons Lang example](https://r4sky0.github.io/sphinx-java-autodoc/showcase/commons-lang/lumina/)
 for the output.
 
 ## Requirements

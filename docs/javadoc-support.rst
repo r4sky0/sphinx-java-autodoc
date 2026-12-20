@@ -1,9 +1,9 @@
 Supported Javadoc
 =================
 
-These traditional Javadoc constructs render as native Sphinx content. Anything
-else produces a warning; see :doc:`troubleshooting`. Comment text is never
-interpreted as reStructuredText, and no raw HTML is emitted.
+Sphinx renders traditional Javadoc as native nodes. It never interprets
+comments as reStructuredText or inserts raw HTML. For warnings, see
+:doc:`troubleshooting`.
 
 Tags and HTML
 -------------
@@ -15,7 +15,7 @@ Tags and HTML
 - Inline tags: ``code``, ``literal``, ``link``, ``linkplain``, ``value``,
   ``inheritDoc``, ``return`` and plain inline ``snippet``. ``{@summary}`` shows its
   text, ``{@index}`` its term and ``{@systemProperty}`` the property name as code,
-  as in the standard doclet; there is no search index entry.
+  without adding a search index entry.
 - HTML: paragraphs, nested lists, definition lists (``<dl>``, ``<dt>``, ``<dd>``),
   tables, ``<pre>``, headings ``<h1>`` to ``<h6>`` as rubrics, ``<br>`` and absolute
   HTTP(S) or mailto links.
@@ -23,59 +23,54 @@ Tags and HTML
   text (``<b>``, ``<strong>``), code (``<code>``, ``<tt>``, ``<kbd>``, ``<samp>``),
   ``<sup>``, ``<sub>`` and ``<small>``, which shows as plain text.
 
-``<pre>`` is highlighted as Java where its text is Java, and shown without a warning
-where it is not, such as a table of results. With a ``lang`` attribute, as in
-snippets, Sphinx warns when the text does not match the language.
+Sphinx highlights Java in ``<pre>`` and accepts other text, such as results
+tables, without warning. An explicit ``lang`` triggers a warning on mismatch.
 
-``@author``, ``@version`` and the ``@serial`` tags are omitted silently, as in the
-standard doclet's default output. Other custom tags warn.
+The extension silently omits ``@author``, ``@version`` and ``@serial`` tags.
+Other custom tags trigger warnings.
 
-Fields follow the order of the JDK's own documentation, whatever the order of the
-tags: Specified by and Overrides, the notes, then Type parameters, Parameters,
-Returns, Throws, Since and See also.
+Fields follow JDK order regardless of tag order. Specified by and Overrides
+come first, then notes, Type parameters, Parameters, Returns, Throws, Since
+and See also.
 
-Text reads as in the standard doclet. A link without a label shows
-``Map.Entry``, ``String.format(String, Object...)``, or ``of(L, R)`` for a member of
-the same type. A link to a type parameter or a module, such as ``{@link T}`` or
-``{@link java.base/}``, shows its name or label as code without linking. Sphinx's
-smart quotes are off, so quotes and ``...`` stay as written. ``@throws`` names link
-to the exception type.
+Unlabeled links show ``Map.Entry``, ``String.format(String, Object...)`` or,
+within the same type, ``of(L, R)``. Type parameters and modules such as
+``{@link T}`` and ``{@link java.base/}`` display as unlinked code.
+Quotes and ``...`` stay literal. ``@throws`` names link to exception types.
 
 Constant values
 ---------------
 
-``{@value}`` shows a constant in Java source form, as the standard doclet does:
-quoted strings and characters, and ``L``/``f`` suffixes. ``{@value Type#FIELD}``
-links to the field, including JDK fields such as ``Double#MAX_VALUE``. A format
-such as ``{@value %x #MASK}`` is applied with the root locale. Non-constant fields
-and invalid formats warn.
+``{@value}`` preserves Java syntax, including quotes and ``L``/``f`` suffixes.
+``{@value Type#FIELD}`` links to the field, including JDK constants such as
+``Double#MAX_VALUE``. Formats like ``{@value %x #MASK}`` use the root locale.
+Invalid formats and non-constant fields trigger warnings.
 
 Tables
 ------
 
-HTML tables become Sphinx tables. ``<caption>`` becomes the title, and ``<thead>``
-rows or leading all-``<th>`` rows form the header. ``colspan``, ``rowspan``,
-omitted end tags and nested content work. Styling attributes are ignored because
-the theme styles tables; other attributes warn. Wide tables scroll horizontally.
+Sphinx uses ``<caption>`` as the title and ``<thead>`` or leading all-``<th>``
+rows as headers. Tables support ``colspan``, ``rowspan``, omitted end tags
+and nested content. The theme controls styling, so the extension ignores
+style attributes. Other unsupported attributes trigger warnings. Wide tables
+scroll horizontally.
 
 Inherited documentation
 -----------------------
 
-An overriding method inherits an omitted description, parameters, return and
-declared throws from its ancestor, following the JDK 25 search order.
-``{@inheritDoc SomeSupertype}`` picks a supertype explicitly. Parameters match by
-position, generic exception types are substituted, and links resolve in the
-ancestor's scope. Class and constructor comments do not inherit. Unresolved
-inheritance is marked in the output and warns.
+Overrides inherit missing descriptions, parameters, returns and declared
+exceptions in JDK 25 search order. ``{@inheritDoc SomeSupertype}`` selects
+an ancestor. Parameters match by position, generic exceptions use substituted
+types and links resolve in the ancestor's scope. Classes and constructors
+never inherit comments.
 
-The ancestor's source must be available: in ``java_sources`` or
-``java_sourcepath``.
+Include ancestor sources in ``java_sources`` or ``java_sourcepath``.
+Unresolved inheritance triggers a warning and a marker in the output.
 
 Snippets
 --------
 
-Plain inline snippets become code blocks, highlighted as Java unless ``lang``
-says otherwise:
+Inline snippets default to Java highlighting. Set ``lang`` to override it.
 
 .. code-block:: java
 
@@ -85,12 +80,12 @@ says otherwise:
     * }
     */
 
-Indentation follows ``String.stripIndent``. The body is shown literally and never
-executed. External snippets (``file``/``class``), regions, IDs and markup tags such
-as ``@highlight`` warn and keep the original tag as text.
+``String.stripIndent`` controls indentation. Snippets display literally and
+never run. External snippets (``file``/``class``), regions, IDs and markup
+such as ``@highlight`` trigger warnings and retain the original tag.
 
 Inline return
 -------------
 
-A comment starting with ``{@return description}`` produces both the "Returns
-description." first sentence and a Returns field, as the standard doclet does.
+An opening ``{@return description}`` produces the first sentence "Returns
+description." and a Returns field.

@@ -1,14 +1,13 @@
 Write a task guide
 ==================
 
-The generated reference says what a method accepts and returns. A guide tells the
-reader which method to use for their task. Keep the contract in Javadoc and put
-the task, the choice and a working example in a handwritten page.
+Keep the method contract in Javadoc. In your guide, show which method solves
+the task and link to its parameters, return value and exceptions.
 
 Start with a task and its result
 --------------------------------
 
-This example guide links into the :doc:`Apache Commons Lang API <showcase>`:
+This example uses :doc:`Apache Commons Lang <showcase>`.
 
 .. topic:: Example guide: Shorten a title
 
@@ -24,9 +23,6 @@ This example guide links into the :doc:`Apache Commons Lang API <showcase>`:
    To keep a window around an offset instead, see
    :java:method:`abbreviate(String, int, int) <org.apache.commons.lang3.StringUtils#abbreviate(java.lang.String,int,int)>`.
 
-State the goal, show the smallest working example, then link to the reference
-for parameters, return values and exceptions.
-
 Link readable names to exact targets
 ------------------------------------
 
@@ -35,13 +31,15 @@ Link readable names to exact targets
    Use :java:method:`abbreviate(String, int) <org.apache.commons.lang3.StringUtils#abbreviate(java.lang.String,int)>`
    on :java:type:`StringUtils <org.apache.commons.lang3.StringUtils>`.
 
-The label is what the reader sees. The target uses fully qualified names, and for
-overloads the erased, fully qualified parameter types. See :doc:`usage` for
-constructors, fields and nested types, and :ref:`external-javadoc` for links to
-the JDK or other projects.
+Readers see the label. Fully qualify the target and the erased parameter
+types for overloads. See :doc:`usage` for other roles and
+:ref:`external-javadoc` for JDK links.
 
 Include a reference excerpt
 ---------------------------
+
+To embed an excerpt, include the class in your extracted model.
+An intersphinx inventory supplies links only.
 
 .. code-block:: rst
 
@@ -49,8 +47,8 @@ Include a reference excerpt
       :members: abbreviate(java.lang.String,int)
       :no-index:
 
-``:no-index:`` lets the excerpt coexist with the generated API page. The excerpt
-includes the type's full description, so a link is often enough.
+``:no-index:`` avoids duplicating the generated page's target. Use a link
+if you don't need the full class description.
 
 Add the guide to the site
 -------------------------
@@ -65,5 +63,4 @@ Save the page as ``docs/shorten.rst`` and list it before the reference:
       shorten
       api/index
 
-Guides and API pages share navigation, search and the theme. Next,
-:doc:`build-integration` covers dependencies and publishing from CI.
+Next, :doc:`add dependencies and publish <build-integration>`.

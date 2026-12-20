@@ -1,31 +1,34 @@
 Inherited documentation
 =======================
 
-An overriding method inherits the parts of its comment that it leaves out, following
-the JDK 25 search order. ``{@inheritDoc}`` copies a part explicitly. Inheritance
-follows parameter positions, so a renamed parameter keeps its own name as the label.
+Overriding methods inherit missing parts of a comment in JDK 25 search order.
+Use ``{@inheritDoc}`` to request a specific part explicitly.
 
-``Transformer`` documents the contract:
+``Transformer`` defines the contract.
 
 .. literalinclude:: ../../examples/standalone/src/demo/Transformer.java
    :language: java
    :start-at: /** Transforms a value using
    :end-at: T convert(T input)
+   :dedent:
 
-``Widget`` overrides it with ``{@inheritDoc}`` and renames the parameter:
+``Widget`` overrides ``convert`` and renames its parameter.
 
 .. literalinclude:: ../../examples/standalone/src/demo/Widget.java
    :language: java
    :start-at: /** {@inheritDoc}
    :end-at: @Override public String convert
+   :dedent:
+
+Parameters match by position, so ``renamed`` inherits the description of
+``input``. Both conditions for ``IllegalArgumentException`` appear under
+**Throws**.
 
 .. java:automethod:: demo.Widget#convert(java.lang.String)
    :no-index:
 
-Links in inherited prose still resolve where the original author wrote them. Both
-``@throws`` descriptions of the same exception are kept.
+The inherited link still targets :java:method:`demo.Widget#convert(int)`.
 
-When documentation can't be inherited, for example because the ancestor is only on
-the classpath as a binary, the build warns instead of silently leaving the part
-out. Add the ancestor's sources with ``java_sourcepath``; see
-:doc:`../build-integration`.
+A compiled dependency alone can't supply Javadoc. If the build warns about
+missing ancestor documentation, add its sources to ``java_sourcepath``.
+See :doc:`../build-integration`.

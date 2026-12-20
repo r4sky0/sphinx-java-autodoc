@@ -1,9 +1,18 @@
 What produces a warning
 =======================
 
-Content the extension can't render faithfully produces a warning naming the
-declaration, instead of disappearing from the page. These aren't live examples:
-this site builds with ``-W``, so a real warning would fail it.
+Warnings identify the affected declaration. These examples are illustrative
+because ``-W`` would fail this build.
+
+``:java:method:`demo.Widget#convert``` is ambiguous. Specify the parameter type.
+
+.. code-block:: rst
+
+   :java:method:`demo.Widget#convert(int)`
+   :java:method:`demo.Widget#convert(java.lang.String)`
+
+These roles link to :java:method:`demo.Widget#convert(int)` and
+:java:method:`demo.Widget#convert(java.lang.String)`.
 
 .. list-table::
    :header-rows: 1
@@ -44,6 +53,6 @@ this site builds with ``-W``, so a real warning would fail it.
      - Ambiguous Java reference
      - ``java.ambiguous``
 
-Unsupported content stays in the page as literal text where possible, such as
-``[unresolved inheritDoc]``. See :doc:`../troubleshooting` for fixes and
-:doc:`../javadoc-support` for the supported content.
+Unsupported content stays visible where possible, as in
+``[unresolved inheritDoc]``. See :doc:`../troubleshooting` and
+:doc:`../javadoc-support`.

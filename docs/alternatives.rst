@@ -1,10 +1,9 @@
 Compare with other tools
 ========================
 
-Several tools put Java API documentation into Sphinx, and a plain Javadoc site is
-always an option. The other tools were assessed in October 2026 from their
-documentation and source code, without running them. If something is out of date,
-please `open an issue <https://github.com/r4sky0/sphinx-java-autodoc/issues>`_.
+This October 2026 comparison uses the other tools' documentation and source
+code. We didn't run them. Please
+`report outdated information <https://github.com/r4sky0/sphinx-java-autodoc/issues>`_.
 
 At a glance
 -----------
@@ -30,7 +29,7 @@ At a glance
      - ``javalang``, a Python parser for Java 8 syntax
      - Doxygen's own parser
    * - Modern Java (records, sealed types, modules)
-     - Whatever your JDK accepts
+     - Records and sealed types. No ``module-info.java`` inputs.
      - Limited to what the XML doclet records; no record components
      - No
      - Partial
@@ -46,8 +45,8 @@ At a glance
      - Handled by Doxygen
    * - Comment rendering
      - Native Sphinx nodes
-     - Converted to reStructuredText text
-     - HTML converted to reStructuredText text
+     - Converted to reStructuredText
+     - HTML converted to reStructuredText
      - Breathe: native nodes; Doxysphinx: Doxygen HTML
    * - Java roles for your own pages (``:java:type:``)
      - Yes
@@ -78,28 +77,23 @@ At a glance
 When to choose which
 --------------------
 
-**sphinx-java-autodoc** fits when you want guides and the API reference in one
-Sphinx site, with links that resolve and inherited documentation that stays in
-place. Extraction requires JDK 25, 26 or 27. Your library can target Java 17 or 21.
-See :doc:`compatibility` for tested versions and known limits.
+Choose **sphinx-java-autodoc** for guides and API pages with resolved links
+and inherited comments in one Sphinx site. See :doc:`compatibility` for
+tested versions and limits.
 
-**sphinx-javadoc-xml** fits when you already produce XML doclet output in your
-build and want a page that looks like classic Javadoc, and missing ``{@link}``
-targets and inherited comments don't matter for your API.
+**sphinx-javadoc-xml** gives existing XML doclet output classic Javadoc styling.
+It drops inherited comments and leaves ``{@link}`` targets unlinked.
 
-**javasphinx** isn't a good choice for new projects. Its own README says it should
-be used for historical purposes only, and it can't parse Java newer than 8.
-Several forks exist, but none is released under a new name.
+**javasphinx** targets Java 8 and earlier. Its README recommends historical
+use only. No fork had a release under a new name at review time.
 
-**Doxygen with Breathe or Exhale** fits when one site documents C or C++ next to
-Java and you already run Doxygen. Its Java support is secondary, and Java objects
-appear as C++ ones in Sphinx.
+**Doxygen with Breathe or Exhale** suits mixed C, C++ and Java projects
+already using Doxygen. Java objects appear as C++ objects in Sphinx.
 
-**A separate Javadoc site** fits when your readers expect the standard Javadoc
-layout and your guides can live elsewhere. Sphinx pages can link to it with
+Use **a separate Javadoc site** for the standard layout. Link to it from
+Sphinx with
 `sphinx.ext.extlinks <https://www.sphinx-doc.org/en/master/usage/extensions/extlinks.html>`_.
-`sphinx-javalink <https://github.com/bluekeyes/sphinx-javalink>`_ did this with
-Java-aware roles but hasn't changed since 2016.
+`sphinx-javalink <https://github.com/bluekeyes/sphinx-javalink>`_ provided
+Java roles but last changed in 2016.
 
-The :doc:`design notes <design>` explain why this extension uses the JDK instead
-of these approaches.
+See :doc:`design` for the choice of the JDK.

@@ -4,8 +4,8 @@ Links
 Roles in your pages
 -------------------
 
-Roles take fully qualified names. Overloaded methods need their erased parameter
-types; constructors are named ``<init>``.
+Fully qualify names. Use erased parameter types for overloads and
+``<init>`` for constructors.
 
 .. list-table::
    :header-rows: 1
@@ -18,6 +18,8 @@ types; constructors are named ``<init>``.
      - :java:type:`demo.Widget.Nested`
    * - ``:java:method:`demo.Widget#convert(int)```
      - :java:method:`demo.Widget#convert(int)`
+   * - ``:java:method:`text overload <demo.Widget#convert(java.lang.String)>```
+     - :java:method:`text overload <demo.Widget#convert(java.lang.String)>`
    * - ``:java:method:`demo.Widget#<init>(java.lang.String)```
      - :java:method:`demo.Widget#<init>(java.lang.String)`
    * - ``:java:field:`demo.Widget#LABEL```
@@ -30,40 +32,44 @@ types; constructors are named ``<init>``.
 Links in comments
 -----------------
 
-``{@link}`` and ``{@linkplain}`` targets are resolved by the compiler, with the
-comment's own imports, and become native references. See the class comment on the
-:doc:`comments` page.
+The compiler resolves links in the context of the declaring class and its
+imports. These two links in ``Widget.java`` select different overloads.
+
+.. literalinclude:: ../../examples/standalone/src/demo/Widget.java
+   :language: text
+   :start-at: * <p>Call
+   :lines: 1
+   :dedent:
+
+In :java:type:`demo.Widget`, ``{@link}`` shows the method name in monospace.
+``{@linkplain}`` shows the label "the text overload" in plain text.
 
 External Javadoc
 ----------------
 
-Types outside your sources, such as ``java.time.Instant`` in
-:java:type:`demo.Point`, link to the Javadoc site mapped in
-``java_external_javadoc``. Links to members use the same anchors as the standard
-doclet.
+``java_external_javadoc`` links external types such as ``java.time.Instant``
+in :java:type:`demo.Point`. Member links use standard Javadoc anchors.
 
 Other Sphinx sites
 ------------------
 
-Every documented declaration is in this site's ``objects.inv``, so other Sphinx
-projects can link to it through ``sphinx.ext.intersphinx``. This documentation links
-to the Commons Lang showcase that way, for example
-:java:type:`org.apache.commons.lang3.StringUtils`.
+``sphinx.ext.intersphinx`` reads ``objects.inv`` to link across projects.
+For example, :java:type:`org.apache.commons.lang3.StringUtils` opens the
+Commons Lang showcase.
 
 Source links
 ------------
 
-With ``sphinx.ext.linkcode`` and a ``linkcode_resolve`` function, each declaration
-gets a ``[source]`` link. This site links to the fixture's files on GitHub. For the
-``java`` domain, ``info`` holds:
+This site's ``[source]`` links open GitHub. For Java declarations,
+``sphinx.ext.linkcode`` passes these ``info`` fields to ``linkcode_resolve``.
 
 ``fullname``
-   The canonical ID, such as ``demo.Widget#convert(int)``.
+   Canonical ID, such as ``demo.Widget#convert(int)``.
 ``source``
-   The file relative to its source root, such as ``demo/Widget.java``. Nested types
-   and members point into their top-level type's file.
+   Root-relative file, such as ``demo/Widget.java``. Nested types and members
+   use the top-level type's file.
 ``line``
-   The declaration's first line, including annotations. It is empty for
-   compiler-generated members such as ``Mode.values()``.
+   First line, including annotations. Empty for generated members
+   such as ``Mode.values()``.
 
 See :ref:`source-links` for the configuration.

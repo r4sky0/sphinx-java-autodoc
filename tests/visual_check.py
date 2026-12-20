@@ -30,10 +30,15 @@ THEMES = (
 )
 
 
+class PreviewServer(ThreadingHTTPServer):
+    # Chromium can exceed the default five pending connections on a cold page load.
+    request_queue_size = 64
+
+
 def main():
     output = ROOT / "build/visual"
     output.mkdir(parents=True, exist_ok=True)
-    server = ThreadingHTTPServer(
+    server = PreviewServer(
         ("127.0.0.1", 0),
         partial(
             SimpleHTTPRequestHandler,

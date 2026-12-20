@@ -39,6 +39,16 @@ html_theme = THEMES[theme]
 html_title = f"Commons Lang {showcase['version']}"
 html_baseurl = f"{showcase['site']}{theme}/"
 html_static_path = []
+if theme == "lumina":
+    # The showcase builds from build/showcase/commons-lang/docs/.
+    html_static_path = ["../../../../docs/_static"]
+    html_css_files = ["reading.css"]
+    html_js_files = ["reading.js"]
+    html_theme_options = {
+        "accent_color": "#2563eb",
+        "nav_links": [{"title": "Back to Java autodoc", "url": "../../../index"}],
+        "code_wrap_toggle": True,
+    }
 others = ", ".join(
     f"`{label} <../{key}/index.html>`__"
     for key, label in showcase["themes"].items()
