@@ -228,7 +228,7 @@ jobs:
   checks:
     name: All checks
     if: always()
-    needs: [lint, test, package, docs, showcase, browser, audit, consumers]
+    needs: [lint, test, test-sphinx, package, docs, showcase, browser, audit, consumers]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

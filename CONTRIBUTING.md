@@ -34,6 +34,13 @@ files; review and stage their changes.
 Update dependencies with `uv lock --upgrade` and commit `uv.lock` together with
 `pyproject.toml`. Dependabot opens weekly updates after a seven-day cooldown.
 
+## Reviewing external contributions
+
+Keep external changes on forks until reviewed. Before approving a workflow run,
+check the latest diff for changes to workflows, local actions, dependencies,
+build scripts and Sphinx configuration. Run unfamiliar code in an isolated
+environment without credentials. Fork builds do not get Pages previews.
+
 ## Browser checks
 
 ```sh
@@ -70,11 +77,14 @@ from the conventional commits on `main`. The PR bumps the version in
 `CHANGELOG.md`. Before 1.0, `feat:` and breaking changes bump the minor version.
 A `Release-As: 0.3.0` commit footer sets the version explicitly.
 
-To release, merge the release PR once `All checks` passes. Release Please tags the
-merge commit and dispatches the Release workflow, which reruns CI on the tag,
-publishes to PyPI with attestations and publishes the GitHub release. Published
-versions are immutable; fix a bad release with a new version. To retry, rerun the
-failed jobs, or dispatch Release manually on the existing tag.
+Review the version and changelog, then merge the release PR once `All checks`
+passes. Release Please tags the merge commit and starts Release. It verifies
+the tag, reruns CI and publishes the tested distributions to PyPI with
+attestations and to GitHub automatically. No separate deployment approval
+is required.
+
+Retry failed jobs on the existing tag. Published versions are immutable, so
+fix a bad release with a new version.
 
 PyPI accepts uploads through a
 [trusted publisher](https://docs.pypi.org/trusted-publishers/adding-a-publisher/),
