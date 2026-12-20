@@ -1369,17 +1369,17 @@ dev = [
     { name = "pytest", specifier = ">=8" },
     { name = "ruff", specifier = ">=0.17" },
     { name = "sphinx-design", specifier = ">=0.7" },
-    { name = "sphinx-lumina-theme", specifier = ">=2.21.2" },
+    { name = "sphinx-lumina-theme", specifier = ">=2.23.0" },
     { name = "twine", specifier = ">=6" },
 ]
 docs = [
     { name = "sphinx-design", specifier = ">=0.7" },
-    { name = "sphinx-lumina-theme", specifier = ">=2.21.2" },
+    { name = "sphinx-lumina-theme", specifier = ">=2.23.0" },
 ]
 showcase = [
     { name = "furo", specifier = ">=2025.12.19" },
     { name = "sphinx-design", specifier = ">=0.7" },
-    { name = "sphinx-lumina-theme", specifier = ">=2.21.2" },
+    { name = "sphinx-lumina-theme", specifier = ">=2.23.0" },
     { name = "sphinx-rtd-theme", specifier = ">=3.1.0" },
 ]
 

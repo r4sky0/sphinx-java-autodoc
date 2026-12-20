@@ -5,7 +5,7 @@ from pathlib import Path
 
 project = "Java autodoc"
 repository = "https://github.com/r4sky0/sphinx-java-autodoc"
-release = distribution_version("sphinx-java-autodoc")
+version = release = distribution_version("sphinx-java-autodoc")
 extensions = [
     "sphinx_java_autodoc",
     "sphinx.ext.intersphinx",
@@ -71,6 +71,8 @@ def setup(app):
         app.config.html_theme_options = {
             "accent_color": "#2563eb",
             "logo_icon": "file-code",
+            "show_version": True,
+            "version_url": f"{repository}/releases",
             "code_style": "lumina",
             "code_wrap_toggle": True,
             "wide_layout": "toggle",
