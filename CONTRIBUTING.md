@@ -74,7 +74,21 @@ new environment has actually passed.
 [Release Please](https://github.com/googleapis/release-please) opens a release PR
 from the conventional commits on `main`. The PR bumps the version in
 `pyproject.toml`, `src/sphinx_java_autodoc/extractor.py` and `uv.lock`, and updates
-`CHANGELOG.md`. Before 1.0, `feat:` and breaking changes bump the minor version.
+`CHANGELOG.md`.
+
+Use the squash commit title to choose the release. The largest change since
+the last tag determines the version.
+
+| Change | Version |
+| --- | --- |
+| Breaking change (`!` or a `BREAKING CHANGE` footer) | Major, or minor before 1.0 |
+| `feat` | Minor |
+| `fix`, `perf`, `revert`, `deps` | Patch |
+
+Release notes group these changes by type. Routine docs, build, CI, chores,
+refactoring, style and test commits stay out of the notes and do not trigger
+a release on their own. Mark breaking changes explicitly even in these commits.
+
 A `Release-As: 0.3.0` commit footer sets the version explicitly.
 
 Review the version and changelog, then merge the release PR once `All checks`
@@ -83,8 +97,11 @@ the tag, reruns CI and publishes the tested distributions to PyPI with
 attestations and to GitHub automatically. No separate deployment approval
 is required.
 
-Retry failed jobs on the existing tag. Published versions are immutable, so
-fix a bad release with a new version.
+If publication fails, choose **Re-run failed jobs** on the original Release
+run or use `gh run rerun RUN_ID --failed`. This reuses the successful build
+while its artifact is available. Uploads skip files with matching SHA-256
+hashes and stop on conflicting files. Investigate any mismatch before
+releasing a corrected version.
 
 PyPI accepts uploads through a
 [trusted publisher](https://docs.pypi.org/trusted-publishers/adding-a-publisher/),
