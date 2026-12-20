@@ -34,6 +34,13 @@ files; review and stage their changes.
 Update dependencies with `uv lock --upgrade` and commit `uv.lock` together with
 `pyproject.toml`. Dependabot opens weekly updates after a seven-day cooldown.
 
+## Reviewing external contributions
+
+Keep external changes on forks until reviewed. Before approving a workflow run,
+check the latest diff for changes to workflows, local actions, dependencies,
+build scripts and Sphinx configuration. Run unfamiliar code in an isolated
+environment without credentials. Fork builds do not get Pages previews.
+
 ## Browser checks
 
 ```sh
