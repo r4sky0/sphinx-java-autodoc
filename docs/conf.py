@@ -10,15 +10,19 @@ extensions = ["sphinx_java_autodoc", "sphinx.ext.intersphinx", "sphinx.ext.linkc
 # The feature gallery documents the fixture API that the tests and browser checks use.
 java_sources = ["../examples/standalone/src"]
 java_generate = "gallery/api"
+jdk = 27 if tags.has("jdk27") else 25  # noqa: F821
+if jdk == 27:
+    java_sources.append("../examples/modern/src")
 
 
 def linkcode_resolve(domain, info):
     # shortcut: links follow main, so a pull request preview may point at older lines;
     # pass the built commit in if previews need exact lines.
     if domain == "java" and info["line"]:
+        fixture = "modern" if info["source"].startswith("upload/") else "standalone"
         return (
             "https://github.com/r4sky0/sphinx-java-autodoc/blob/main/"
-            f"examples/standalone/src/{info['source']}#L{info['line']}"
+            f"examples/{fixture}/src/{info['source']}#L{info['line']}"
         )
     return None
 
@@ -38,7 +42,7 @@ intersphinx_mapping = {
     "commons-lang": ("showcase/commons-lang/furo/", str(SHOWCASE_INVENTORY)),
 }
 java_external_javadoc = {
-    "java": "https://docs.oracle.com/en/java/javase/25/docs/api/{module}/",
+    "java": f"https://docs.oracle.com/en/java/javase/{jdk}/docs/api/{{module}}/",
 }
 html_theme = os.environ.get("JAVA_AUTODOC_THEME", "alabaster")
 exclude_patterns = ["_build", "*.md"]
@@ -52,6 +56,8 @@ showcase = json.loads(
 warnings = showcase["warnings"]
 rst_epilog = "\n".join(
     [
+        ".. |upload-client| replace:: "
+        + (":java:type:`upload.UploadClient`" if jdk == 27 else "``UploadClient``"),
         f".. |showcase-version| replace:: {showcase['version']}",
         f".. |showcase-commit| replace:: ``{showcase['commit'][:12]}``",
         f".. |showcase-total| replace:: {sum(warnings.values())}",

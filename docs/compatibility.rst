@@ -1,8 +1,14 @@
 Compatibility and limits
 ========================
 
-What has been tested, and what is not supported. A configured CI job does not
-count until it has passed.
+Use **JDK 25, 26 or 27** to extract documentation. The extractor checks the
+major version and rejects other versions. You can use any vendor or patch
+release. The table lists the specific builds tested.
+
+Your library can target an older Java release. For example, with JDK 27 on
+``PATH``, set ``java_release = "17"`` to check sources against Java 17 syntax
+and APIs. JDK 27 still runs the extractor. If you :doc:`extract before Sphinx
+<build-integration>`, the Sphinx job needs no JDK.
 
 Requirements and tested versions
 --------------------------------
@@ -15,12 +21,12 @@ Requirements and tested versions
      - Requirement
      - Tested
    * - Extraction JDK
-     - JDK 25 only
-     - Temurin 25.0.3. Other JDK runtimes are rejected with an error.
+     - JDK 25, 26 or 27 from any vendor
+     - Eclipse Temurin 25.0.3, 26.0.2.1 and 27.0.1.1
    * - Source/API release
-     - ``java_release``; empty uses the JDK default
-     - 17, 21 and 25 through JDK 25's ``--release``, with the complete feature
-       fixture. This does not test JDK 17 or 21 runtimes.
+     - A release the extraction JDK accepts via ``--release``
+     - 17, 21 and 25 on all three JDKs. The standalone example also passed
+       with release 26 on JDK 26 and release 27 on JDK 27.
    * - Python
      - 3.12+
      - 3.12, 3.13 and 3.14
@@ -47,8 +53,8 @@ Requirements and tested versions
 Not tested
 ----------
 
-* Other JDK runtimes, Sphinx releases, Firefox and WebKit, PDF/LaTeX and EPUB
-  builders.
+* Other JDK distributions and patch releases.
+* Other Sphinx releases, Firefox and WebKit, PDF/LaTeX and EPUB builders.
 * Large multi-module projects. :doc:`performance` records one single-library run.
 * Availability of remote Javadoc sites behind ``java_external_javadoc`` URLs.
 

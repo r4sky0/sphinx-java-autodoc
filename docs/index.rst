@@ -17,9 +17,9 @@ To adopt the extension, follow three steps:
 2. :doc:`guide` that links into the reference.
 3. :doc:`build-integration` from CI.
 
-Extraction requires JDK 25; your library can still target Java 17 or 21. It never
-runs application classes or annotation processors, and never downloads Java
-dependencies. Settings, roles and limits are under **Reference**.
+Run extraction with JDK 25, 26 or 27, even for libraries targeting Java 17 or 21.
+The extension never runs application classes or annotation processors and never
+downloads Java dependencies. See :doc:`compatibility` for tested versions.
 
 .. toctree::
    :caption: Evaluate

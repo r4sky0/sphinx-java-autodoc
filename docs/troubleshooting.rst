@@ -4,12 +4,18 @@ Troubleshooting
 Fix the first extraction or compiler error first: missing API pages usually
 follow from it.
 
-The build cannot find JDK 25
-----------------------------
+The build cannot find a supported JDK
+-------------------------------------
 
-Check ``java -version``, ``javac -version`` and ``javadoc --version``, or set
-``java_jdk = "/path/to/jdk-25"`` in ``conf.py``. ``java_release = "17"`` sets the
-library's target release; extraction still runs on JDK 25.
+Run ``java -version``, ``javac -version`` and ``javadoc --version`` in the same
+environment as the build. If a command is missing or reports a version outside
+25, 26 or 27, point the extractor at a full JDK installation.
+
+* For Sphinx, set ``java_jdk = "/path/to/jdk-27"`` in ``conf.py``.
+* For the command line, pass ``--jdk /path/to/jdk-27``.
+
+Use the directory containing ``bin/``. Changing ``java_release`` alone leaves
+the extraction JDK unchanged.
 
 The compiler reports a missing package or symbol
 ------------------------------------------------

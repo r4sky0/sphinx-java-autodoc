@@ -597,6 +597,8 @@ public final class SphinxDoclet implements Doclet {
     var path = trees.getPath(e);
     if (path != null) {
       var unit = path.getCompilationUnit();
+      // JDK 25 and 26 lack the single-argument overload introduced in JDK 27.
+      @SuppressWarnings("removal")
       long start = trees.getSourcePositions().getStartPosition(unit, path.getLeaf());
       if (start >= 0) {
         node.set("line", Long.toString(unit.getLineMap().getLineNumber(start)));

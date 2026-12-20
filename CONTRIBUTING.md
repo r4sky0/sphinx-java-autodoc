@@ -1,7 +1,8 @@
 # Development
 
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and Temurin
-JDK 25, with `java`, `javac` and `javadoc` on `PATH`.
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and put
+`java`, `javac` and `javadoc` from JDK 25 on `PATH` for the default development
+setup. For extractor changes, also run the test suite with JDK 26 and 27.
 
 ```sh
 uv sync --locked
@@ -13,6 +14,9 @@ uv run --locked sphinx-build -W --keep-going -n docs docs/_build/html
 uv build
 uv run --locked twine check --strict dist/*
 ```
+
+To include the upload client's generated API page, use JDK 27 and add
+`-t jdk27` to the Sphinx command. CI uses this option for the published site.
 
 Build the showcase before the docs, because the docs link into it.
 `showcase/build.py` fetches the pinned Apache Commons Lang commit, builds it in

@@ -4,7 +4,8 @@ Test fixtures for extraction and rendering, not a library for end users. To
 document your own sources, start with the
 [walkthrough](https://r4sky0.github.io/sphinx-java-autodoc/getting-started.html).
 
-- `standalone/src`: the Java fixture, shared by every example.
+- `standalone/src`: the Java fixture shared by the build and browser checks.
+- `modern/src`: an HTTP upload client with Javadoc links to Java 26 and 27 APIs.
 - `standalone/docs`: a Sphinx site with a handwritten guide and generated `api/`
   pages, used by the browser checks.
 - `maven/` and `gradle/`: minimal projects that add `build-consumer/src`, resolve

@@ -5,8 +5,11 @@ inputs:
     description: Python version
     default: "3.12"
   java:
-    description: Install JDK 25
+    description: Install a JDK
     default: "true"
+  java-version:
+    description: JDK version
+    default: "25"
 runs:
   using: composite
   steps:
@@ -19,7 +22,7 @@ runs:
       if: inputs.java == 'true'
       with:
         distribution: temurin
-        java-version: "25"
+        java-version: ${{ inputs.java-version }}
     - name: Install locked dependencies
       shell: bash
       run: uv sync --locked

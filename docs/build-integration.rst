@@ -9,7 +9,7 @@ Choose where extraction runs
 ----------------------------
 
 - **During Sphinx:** set ``java_sources`` and ``java_classpath`` in ``conf.py``.
-  The documentation builder needs JDK 25.
+  The documentation builder needs JDK 25, 26 or 27.
 - **Before Sphinx:** run the ``sphinx-java-autodoc`` command in your Java build and
   pass its XML to Sphinx with ``java_model``. The Sphinx job needs no JDK.
 
@@ -40,14 +40,18 @@ Dependencies and generated sources
 Extract before Sphinx
 ---------------------
 
-With JDK 25, from your project root:
+From your project root, run the extractor with JDK 25, 26 or 27 on ``PATH``.
+This example documents a library that targets Java 17.
 
 .. code-block:: console
 
    sphinx-java-autodoc src/main/java --release 17 --warnings-as-errors \
      --classpath-file build/classpath.txt --cache build/java-cache -o build/api.xml
 
-Then, in ``docs/conf.py``, without ``java_sources``:
+To select a different installation, add ``--jdk /path/to/jdk-27``.
+Keep ``--release 17`` if your library targets Java 17.
+
+In ``docs/conf.py``, replace ``java_sources`` with ``java_model``.
 
 .. code-block:: python
 

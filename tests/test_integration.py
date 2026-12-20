@@ -527,10 +527,32 @@ def test_read_model_and_safe_generation(model, tmp_path):
         extract([SOURCES], [tmp_path / "absent.jar"], tmp_path / "cache")
 
 
+@pytest.mark.parametrize("version", ["24.0.2", "28", "28-ea"])
+def test_unsupported_jdk(tmp_path, monkeypatch, version):
+    monkeypatch.setattr(
+        "sphinx_java_autodoc.extractor.run", lambda args: f"java.version = {version}"
+    )
+    with pytest.raises(ExtensionError, match="JDK 25, 26 or 27 is required") as error:
+        extract([SOURCES], [], tmp_path / "cache")
+    assert f"found {version}" in str(error.value)
+
+
 @pytest.mark.parametrize("release", ["17", "21", "25"])
 def test_source_release_levels(tmp_path, release):
     root = extract([SOURCES], [], tmp_path / "cache", release=release).root
     assert element(root, "demo.Point").get("kind") == "record"
+
+
+def test_upload_client_javadoc_links_by_release(tmp_path):
+    major = int(re.search(r"javac (\d+)", run(["javac", "-version"]))[1])
+    for release in range(25, major + 1):
+        root = extract(
+            [ROOT / "examples/modern/src"], [], tmp_path / "cache", release=str(release)
+        ).root
+        links = {link.get("fragment") for link in root.iter("link")}
+        assert ("HTTP_3" in links) == (release >= 26)
+        assert ("encodedLength(java.nio.charset.Charset)" in links) == (release >= 27)
+        assert len(root.findall("diagnostic")) == 27 - release
 
 
 def test_release_may_be_an_integer(tmp_path):
