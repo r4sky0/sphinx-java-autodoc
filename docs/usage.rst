@@ -41,7 +41,7 @@ Set these in ``conf.py``. Paths are relative to ``conf.py``, except
      - ``""``
      - Java language and API release passed to ``javadoc --release``, such as
        ``"17"`` or ``17``. Leave empty to use the selected JDK's default.
-       Tested: 17, 21, 25.
+       See :doc:`gallery/modern-java` for an example.
    * - ``java_generate``
      - ``""``
      - Directory for generated pages, such as ``"api"``. Empty generates no pages.

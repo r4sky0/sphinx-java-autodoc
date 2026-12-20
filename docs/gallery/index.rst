@@ -1,14 +1,14 @@
 Feature gallery
 ===============
 
-Each page here pairs a piece of Java source with what the extension makes of it, so
-you can see what your own comments and declarations will look like. The examples come
-from ``examples/standalone/src``, the same small API the tests and browser checks
-use, so every example on these pages is built, and checked, on each change.
+Compare Java source with the documentation Sphinx generates from it. Most
+examples use the small API in ``examples/standalone/src``. The
+:doc:`modern-java` example uses a separate upload client so you can try
+different Java releases without changing the other examples.
 
 For a large real-world API, see the :doc:`Commons Lang showcase <../showcase>`.
 
-This site's ``conf.py`` documents that API with these settings:
+To build the standalone examples, use these settings in ``conf.py``.
 
 .. code-block:: python
 
@@ -37,5 +37,6 @@ on the gallery pages use ``:no-index:``, so they don't register a second target.
    inheritance
    directives
    links
+   modern-java
    warnings
    Generated API pages <api/index>

@@ -543,6 +543,18 @@ def test_source_release_levels(tmp_path, release):
     assert element(root, "demo.Point").get("kind") == "record"
 
 
+def test_upload_client_javadoc_links_by_release(tmp_path):
+    major = int(re.search(r"javac (\d+)", run(["javac", "-version"]))[1])
+    for release in range(25, major + 1):
+        root = extract(
+            [ROOT / "examples/modern/src"], [], tmp_path / "cache", release=str(release)
+        ).root
+        links = {link.get("fragment") for link in root.iter("link")}
+        assert ("HTTP_3" in links) == (release >= 26)
+        assert ("encodedLength(java.nio.charset.Charset)" in links) == (release >= 27)
+        assert len(root.findall("diagnostic")) == 27 - release
+
+
 def test_release_may_be_an_integer(tmp_path):
     build(project(tmp_path, extra="java_release = 17\n"), tmp_path / "out")
 

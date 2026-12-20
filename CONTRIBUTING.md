@@ -15,6 +15,9 @@ uv build
 uv run --locked twine check --strict dist/*
 ```
 
+To include the upload client's generated API page, use JDK 27 and add
+`-t jdk27` to the Sphinx command. CI uses this option for the published site.
+
 Build the showcase before the docs, because the docs link into it.
 `showcase/build.py` fetches the pinned Apache Commons Lang commit, builds it in
 Furo, Read the Docs, Alabaster and Lumina under `build/showcase/commons-lang/html/<theme>/`,
