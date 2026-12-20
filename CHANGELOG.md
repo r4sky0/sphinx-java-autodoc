@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.1](https://github.com/r4sky0/sphinx-java-autodoc/compare/v0.8.0...v0.8.1) (2026-12-20)
+
+
+### Documentation
+
+* show the plugin version in the Lumina header ([#95](https://github.com/r4sky0/sphinx-java-autodoc/issues/95)) ([f954f90](https://github.com/r4sky0/sphinx-java-autodoc/commit/f954f906a67a77f48a2bdb66ddae30cbdc811e80))
+
 ## [0.8.0](https://github.com/r4sky0/sphinx-java-autodoc/compare/v0.7.1...v0.8.0) (2026-12-20)
 
 
