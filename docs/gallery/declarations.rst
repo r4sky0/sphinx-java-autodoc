@@ -1,22 +1,34 @@
 Declarations and signatures
 ===========================
 
-Signatures come from the compiler, so they show exactly what your JDK accepts.
-Type names in signatures link to their documentation, here or in external Javadoc.
-Modifiers are those the standard doclet shows: it leaves out implied ones, such as
-``public`` on interface members, ``abstract`` on interfaces and ``final`` on records
-and enums, and implementation details such as ``synchronized`` and ``native``.
+The compiler supplies signatures with links to local or external types.
+Like standard Javadoc, they omit implicit modifiers such as ``public`` on
+interface members, ``abstract`` on interfaces and ``final`` on records and
+enums. They also omit ``synchronized`` and ``native``.
 
 Generics, arrays and varargs
 ----------------------------
 
-Bounds, wildcards and intersection types are kept as declared. Arrays and varargs
-keep their brackets and dots.
+Both bounds on ``T`` and the wildcard in ``List<? extends T>`` remain visible.
+``@param <T>`` documents the type parameter separately.
+
+.. literalinclude:: ../../examples/standalone/src/demo/Widget.java
+   :language: java
+   :start-at: /** Builds a generic index.
+   :end-at: List<? extends T> values
+   :dedent:
+
+.. java:automethod:: demo.Widget#buildIndex(java.util.List,java.util.Map)
+   :no-index:
+
+``combine`` takes a two-dimensional array and varargs. The signature shows
+``String...``. The link target uses ``java.lang.String[]``.
 
 .. literalinclude:: ../../examples/standalone/src/demo/Widget.java
    :language: java
    :start-at: /** Combines array
    :end-at: public String[] combine
+   :dedent:
 
 .. java:automethod:: demo.Widget#combine(int[][],java.lang.String[])
    :no-index:
@@ -24,8 +36,8 @@ keep their brackets and dots.
 Records
 -------
 
-Record components appear in the signature and are documented by the record's
-``@param`` tags. The compiler-generated accessors are listed as members.
+``@param`` documents each record component. Generated accessors appear
+as members.
 
 .. literalinclude:: ../../examples/standalone/src/demo/Point.java
    :language: java
@@ -38,7 +50,7 @@ Record components appear in the signature and are documented by the record's
 Sealed types
 ------------
 
-``sealed`` and the ``permits`` clause are part of the signature.
+The signature preserves ``sealed`` and ``permits``.
 
 .. literalinclude:: ../../examples/standalone/src/demo/Shape.java
    :language: java
@@ -51,8 +63,8 @@ Sealed types
 Enums
 -----
 
-Enum constants are fields. The generated ``values()`` and ``valueOf(String)``
-methods are listed too, but have no source line to link to.
+Enum constants appear as fields. Generated ``values()`` and
+``valueOf(String)`` have no source links.
 
 .. literalinclude:: ../../examples/standalone/src/demo/Mode.java
    :language: java
@@ -78,17 +90,30 @@ Elements show their default values, and meta-annotations their arguments.
 Interfaces and default methods
 ------------------------------
 
-Default methods carry the ``default`` modifier.
+``twice`` keeps its ``default`` modifier. Its notes link to the abstract
+``convert`` method.
+
+.. literalinclude:: ../../examples/standalone/src/demo/Transformer.java
+   :language: java
+   :start-at: default T twice
+   :end-at: }
+   :dedent:
 
 .. java:autoclass:: demo.Transformer
-   :members:
+   :members: twice
    :no-index:
 
 Nested types
 ------------
 
-Nested types keep their qualified name, such as ``demo.Widget.Nested``, and get their
-own generated page.
+:java:type:`demo.Widget.Nested` has its own page and links back to ``Widget.java``.
+
+.. literalinclude:: ../../examples/standalone/src/demo/Widget.java
+   :language: java
+   :start-at: public static class Nested
+   :end-at: public static final boolean FLAG
+   :append: }
+   :dedent:
 
 .. java:autoclass:: demo.Widget.Nested
    :members:

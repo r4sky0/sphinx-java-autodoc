@@ -1,15 +1,14 @@
 How it works
 ============
 
-Sphinx runs a small JDK doclet over your sources before reading documents. The
-doclet uses the compiler's view of declarations, overloads and Javadoc links and
-writes a versioned XML model. The extension turns that model into native Sphinx
-objects, cross-references and inventory entries. Source comments are never
-interpreted as reStructuredText, and no raw HTML is emitted.
+The JDK doclet writes declarations, overloads and Javadoc links to versioned
+XML. Sphinx can run the doclet or read an existing model. The extension
+creates native Sphinx objects, references and inventory entries without
+parsing comments as reStructuredText or emitting raw HTML.
 
-The extractor never loads application classes, so static initializers and
-annotation processors do not run. Results are cached by the content of sources,
-dependencies, options and the JDK, so any change re-extracts the whole project.
+Extraction never loads application classes or runs annotation processors.
+Changes to sources, dependencies, options, the extension version or the JDK invalidate the
+:doc:`extraction cache <build-integration>`.
 
 Design records
 --------------

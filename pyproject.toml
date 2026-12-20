@@ -32,6 +32,7 @@ test = ["pytest>=8", "build>=1", "playwright>=1.50"]
 
 [dependency-groups]
 dev = [
+    { include-group = "docs" },
     "pytest>=8",
     "ruff>=0.17",
     "twine>=6",
@@ -39,9 +40,10 @@ dev = [
     "actionlint-py>=1.7.12.25",
     "pre-commit>=4.3",
 ]
+docs = ["sphinx-design>=0.7", "sphinx-lumina-theme>=2.21.2"]
 showcase = [
+    { include-group = "docs" },
     "furo>=2025.12.19",
-    "sphinx-lumina-theme>=2.9.11",
     "sphinx-rtd-theme>=3.1.0",
 ]
 

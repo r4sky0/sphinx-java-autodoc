@@ -1,26 +1,23 @@
 Modern Java APIs
 ================
 
-The ``UploadClient`` interface prefers HTTP/3 when sending text. Its Javadoc
-links to the HTTP/3 constant added in Java 26 and a method added in Java 27
-that calculates the encoded size of a string.
+The ``UploadClient`` Javadoc links to Java 26's HTTP/3 constant and
+Java 27's method for measuring a string's encoded size.
 
 .. literalinclude:: ../../examples/modern/src/upload/UploadClient.java
    :language: java
 
 .. only:: jdk27
 
-   Follow the links in the generated API page for |upload-client|. The class
-   description uses the custom label **HTTP/3**. The ``send`` method displays
-   ``String.encodedLength(Charset)`` and links to the signature with the fully
-   qualified parameter type ``java.nio.charset.Charset``.
+   On the |upload-client| page, the first link uses the label **HTTP/3**.
+   The second displays ``String.encodedLength(Charset)`` and links to the
+   signature with the fully qualified ``java.nio.charset.Charset``.
 
 What changes with the target release?
 -------------------------------------
 
-Keep JDK 27 on ``PATH`` and change only ``java_release``. The compiler uses
-that release's API when it resolves references inside comments, even when
-the method signature stays the same.
+Keep JDK 27 on ``PATH``. Changing ``java_release`` changes which APIs the
+compiler can resolve in comments, even with the same method signature.
 
 .. list-table::
    :header-rows: 1
@@ -38,8 +35,7 @@ the method signature stays the same.
      - Resolves
      - Resolves
 
-Each unresolved reference produces a warning. A strict Sphinx build with
-``-W`` fails on those warnings.
+Each unresolved reference triggers a warning and fails a ``-W`` build.
 
 Try it in your project
 ----------------------
@@ -57,10 +53,9 @@ directory. Add these settings to ``docs/conf.py``.
        "java": "https://docs.oracle.com/en/java/javase/27/docs/api/{module}/",
    }
 
-Add ``api/index`` to your :doc:`toctree <../getting-started>` and build the
-site. The compiler resolves ``Charset`` through the import and supplies the
-module for each link. The extension uses ``java.net.http`` for the HTTP/3
-constant and ``java.base`` for the string method.
+Add ``api/index`` to your :doc:`toctree <../getting-started>` and build.
+The compiler resolves ``Charset`` from its import and supplies each link's
+module, ``java.net.http`` for HTTP/3 and ``java.base`` for the string method.
 
-Choose a Javadoc site that covers the APIs in your target release. The URL
-controls where links point. The compiler decides which references resolve.
+Choose a Javadoc URL that covers your target release. It sets the link
+destination. The compiler decides which references resolve.

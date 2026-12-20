@@ -1,52 +1,53 @@
 Javadoc comments
 ================
 
-Comments are read from the compiler's comment trees and rendered as native Sphinx
-content, so your theme styles them like any other page. Source comments are never
-interpreted as reStructuredText, and no raw HTML is emitted.
+The extension renders Javadoc as native Sphinx content. It never interprets
+comments as reStructuredText or inserts raw HTML.
 
-HTML, inline tags and snippets
-------------------------------
-
-One class comment uses most of the supported content: paragraphs, emphasis, nested
-lists, ``<pre>{@code ...}</pre>`` blocks, line breaks, external links, an inline
-``{@snippet}``, a table with a caption, ``{@value}``, ``{@link}`` and
-``{@linkplain}``, a heading, a definition list, ``<sup>``, ``<kbd>``,
-``{@systemProperty}``, and the ``@see`` and ``@since`` tags.
-
-.. literalinclude:: ../../examples/standalone/src/demo/Widget.java
-   :language: java
-   :start-at: /** A widget
-   :end-at: public class Widget
-
-.. java:autoclass:: demo.Widget
-   :no-index:
+.. _gallery-convert:
 
 Parameters, returns and exceptions
 ----------------------------------
 
-``@param``, ``@return`` and ``@throws`` become fields. Type parameters get their own
-field.
+Both ``@throws`` conditions appear under the same exception.
 
-.. literalinclude:: ../../examples/standalone/src/demo/Widget.java
+.. literalinclude:: ../../examples/standalone/src/demo/Transformer.java
    :language: java
-   :start-at: /** Builds a generic index.
-   :end-at: List<? extends T> values
+   :start-at: /** Transforms a value using
+   :end-at: T convert(T input)
+   :dedent:
 
-.. java:automethod:: demo.Widget#buildIndex(java.util.List,java.util.Map)
+.. java:automethod:: demo.Transformer#convert(java.lang.Object)
+   :no-index:
+
+HTML, inline tags and snippets
+------------------------------
+
+The table expands ``{@value #LABEL}`` to the value of :java:field:`demo.Widget#LABEL`.
+The opening links select different ``convert`` overloads.
+
+.. dropdown:: Show the full Widget Javadoc and class declaration
+
+   .. literalinclude:: ../../examples/standalone/src/demo/Widget.java
+      :language: java
+      :start-at: /** A widget
+      :end-at: public class Widget
+
+.. java:autoclass:: demo.Widget
    :no-index:
 
 API and implementation notes
 ----------------------------
 
-The JDK's ``@apiNote``, ``@implSpec`` and ``@implNote`` tags use the standard
-doclet's headings. ``@author`` and ``@version`` are left out, as the standard doclet
-does by default.
+``@apiNote``, ``@implSpec`` and ``@implNote`` use standard Javadoc headings.
+The extension omits ``@author`` and ``@version``.
 
 .. literalinclude:: ../../examples/standalone/src/demo/Transformer.java
    :language: java
    :start-at: /** Transforms a value twice.
-   :end-at: default T twice
+   :end-at: return convert(convert(input));
+   :append: }
+   :dedent:
 
 .. java:automethod:: demo.Transformer#twice(java.lang.Object)
    :no-index:
@@ -54,13 +55,14 @@ does by default.
 Deprecation
 -----------
 
-``@deprecated`` produces the same notice as Sphinx's ``deprecated`` directive, and
-the annotation stays in the signature.
+``@deprecated`` creates a Sphinx deprecation notice. The annotation stays
+in the signature.
 
 .. literalinclude:: ../../examples/standalone/src/demo/Widget.java
    :language: java
    :start-at: /** Old entry point.
    :end-at: public void old()
+   :dedent:
 
 .. java:automethod:: demo.Widget#old()
    :no-index:

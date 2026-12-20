@@ -1,0 +1,16 @@
+@media (hover: hover) {
+    .lumina-article .highlight[data-lumina-wrap="on"] pre {
+        padding-inline-end: 3rem;
+    }
+}
+
+/* A touchscreen has no hover state to reveal Lumina's wrap button. */
+@media (hover: none) {
+    .highlight .lumina-wrap-toggle {
+        opacity: 1;
+    }
+
+    .lumina-article .highlight:has(> .lumina-wrap-toggle) pre {
+        padding-block-start: 2.75rem;
+    }
+}

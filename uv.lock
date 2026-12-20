@@ -1337,10 +1337,17 @@ dev = [
     { name = "pre-commit" },
     { name = "pytest" },
     { name = "ruff" },
+    { name = "sphinx-design" },
+    { name = "sphinx-lumina-theme" },
     { name = "twine" },
+]
+docs = [
+    { name = "sphinx-design" },
+    { name = "sphinx-lumina-theme" },
 ]
 showcase = [
     { name = "furo" },
+    { name = "sphinx-design" },
     { name = "sphinx-lumina-theme" },
     { name = "sphinx-rtd-theme" },
 ]
@@ -1361,11 +1368,18 @@ dev = [
     { name = "pre-commit", specifier = ">=4.3" },
     { name = "pytest", specifier = ">=8" },
     { name = "ruff", specifier = ">=0.17" },
+    { name = "sphinx-design", specifier = ">=0.7" },
+    { name = "sphinx-lumina-theme", specifier = ">=2.21.2" },
     { name = "twine", specifier = ">=6" },
+]
+docs = [
+    { name = "sphinx-design", specifier = ">=0.7" },
+    { name = "sphinx-lumina-theme", specifier = ">=2.21.2" },
 ]
 showcase = [
     { name = "furo", specifier = ">=2025.12.19" },
-    { name = "sphinx-lumina-theme", specifier = ">=2.9.11" },
+    { name = "sphinx-design", specifier = ">=0.7" },
+    { name = "sphinx-lumina-theme", specifier = ">=2.21.2" },
     { name = "sphinx-rtd-theme", specifier = ">=3.1.0" },
 ]
 

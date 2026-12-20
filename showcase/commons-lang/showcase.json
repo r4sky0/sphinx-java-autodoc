@@ -3,9 +3,9 @@
   "repository": "https://github.com/apache/commons-lang.git",
   "homepage": "https://commons.apache.org/proper/commons-lang/",
   "license": "Apache-2.0",
-  "version": "3.21.0",
-  "tag": "rel/commons-lang-3.21.0",
-  "commit": "155db038d73fe0ea49612d42ae70f6e48ee3ebb9",
+  "version": "3.22.0",
+  "tag": "rel/commons-lang-3.22.0",
+  "commit": "562de6e40e0742f471adefcf05bd4b273d995028",
   "site": "https://r4sky0.github.io/sphinx-java-autodoc/showcase/commons-lang/",
   "themes": {
     "furo": "Furo",
@@ -15,10 +15,9 @@
   },
   "warnings": {
     "java.extract": 8,
-    "java.html": 31,
+    "java.html": 14,
     "java.inherit": 98,
-    "misc.highlighting_failure": 20,
-    "ref.field": 2,
+    "ref.field": 1,
     "ref.method": 1,
     "ref.obj": 11,
     "ref.type": 1
