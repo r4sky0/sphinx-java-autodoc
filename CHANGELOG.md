@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.8.0](https://github.com/r4sky0/sphinx-java-autodoc/compare/v0.7.1...v0.8.0) (2026-12-20)
+
+
+### Features
+
+* support JDK 26 and 27 for Java documentation extraction ([#92](https://github.com/r4sky0/sphinx-java-autodoc/issues/92)) ([9a72b68](https://github.com/r4sky0/sphinx-java-autodoc/commit/9a72b68c5754ff468555a5dfbe440435092ce2e8))
+
+
+### Documentation
+
+* switch to Lumina and refresh the Commons Lang showcase ([#94](https://github.com/r4sky0/sphinx-java-autodoc/issues/94)) ([5873572](https://github.com/r4sky0/sphinx-java-autodoc/commit/58735720a3233b7e148d5dd4dfaa86d254ba5e86))
+
 ## [0.7.1](https://github.com/r4sky0/sphinx-java-autodoc/compare/v0.7.0...v0.7.1) (2026-12-17)
 
 
