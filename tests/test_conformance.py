@@ -225,6 +225,8 @@ public class B<T> extends A<T> {
         html = (output / f"p/{owner}.html").read_text()
         summary = html[html.index('<section class="method-summary"') :]
         summary = summary[: summary.index("</section>")]
+        # JDK 26+ also renders inherited methods as tables after the declared ones.
+        summary = summary.partition('<div class="inherited-list">')[0]
         cells = re.findall(
             r'<div class="col-first[^"]*">(.*?)</div>\s*'
             r'<div class="col-second[^"]*">(.*?)</div>',

@@ -41,7 +41,7 @@ def run(arguments: list[str], *, cwd: Path | None = None) -> str:
     if result.returncode:
         raise ExtensionError(
             f"Java autodoc: {Path(arguments[0]).name} failed (exit {result.returncode}). "
-            "Check JDK 25, source paths, --release and the compile classpath.\n"
+            "Check the JDK, source paths, --release and the compile classpath.\n"
             + result.stdout
             + result.stderr
         )
@@ -121,7 +121,7 @@ def extract(
         executable = str(Path(jdk) / "bin" / name) if jdk else shutil.which(name)
         if not executable:
             raise ExtensionError(
-                f"Java autodoc: {name} not found; install JDK 25 and set java_jdk."
+                f"Java autodoc: {name} not found; install JDK 25, 26 or 27 and set java_jdk."
             )
         tools[name] = executable
     identity = run([tools["java"], "-XshowSettings:properties", "-version"])
@@ -142,9 +142,9 @@ def extract(
         ),
         "",
     )
-    if version.split(".")[0] != "25":
+    if version.split(".")[0] not in {"25", "26", "27"}:
         raise ExtensionError(
-            f"Java autodoc: JDK 25 is required for this release; found {version or 'unknown'}."
+            f"Java autodoc: JDK 25, 26 or 27 is required; found {version or 'unknown'}."
         )
     if home:
         tools = {name: str(Path(home) / "bin" / name) for name in tools}

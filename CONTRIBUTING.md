@@ -1,7 +1,8 @@
 # Development
 
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and Temurin
-JDK 25, with `java`, `javac` and `javadoc` on `PATH`.
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and put
+`java`, `javac` and `javadoc` from JDK 25 on `PATH` for the default development
+setup. For extractor changes, also run the test suite with JDK 26 and 27.
 
 ```sh
 uv sync --locked

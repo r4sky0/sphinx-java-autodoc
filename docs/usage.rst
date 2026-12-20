@@ -35,10 +35,12 @@ Set these in ``conf.py``. Paths are relative to ``conf.py``, except
        ``-exclude``. They still compile; an entry matching no package warns.
    * - ``java_jdk``
      - ``""``
-     - JDK 25 home; empty uses the runtime on ``PATH``.
+     - Home directory of JDK 25, 26 or 27, such as ``/opt/jdk-27``.
+       Leave empty to find ``java``, ``javac`` and ``javadoc`` on ``PATH``.
    * - ``java_release``
      - ``""``
-     - Source/API release, such as ``"17"`` or ``17``; empty uses the JDK default.
+     - Java language and API release passed to ``javadoc --release``, such as
+       ``"17"`` or ``17``. Leave empty to use the selected JDK's default.
        Tested: 17, 21, 25.
    * - ``java_generate``
      - ``""``

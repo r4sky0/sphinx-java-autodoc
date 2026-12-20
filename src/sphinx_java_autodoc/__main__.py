@@ -40,7 +40,9 @@ def main():
         default=[],
         help="Package to omit with its subpackages; repeat for multiple packages",
     )
-    parser.add_argument("--jdk", default="", help="JDK 25 home (default: java on PATH)")
+    parser.add_argument(
+        "--jdk", default="", help="JDK 25, 26 or 27 home (default: java on PATH)"
+    )
     parser.add_argument(
         "--release", default="", help="Source/API release accepted by the installed JDK"
     )

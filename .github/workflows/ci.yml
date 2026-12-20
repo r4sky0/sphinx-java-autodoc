@@ -37,7 +37,7 @@ jobs:
         run: uv run --locked pre-commit run --all-files --show-diff-on-failure --color always
 
   test:
-    name: Tests (${{ matrix.os }}, Python ${{ matrix.python }})
+    name: Tests (${{ matrix.os }}, Python ${{ matrix.python }}, JDK ${{ matrix.java }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     strategy:
@@ -45,11 +45,20 @@ jobs:
       matrix:
         os: [ubuntu-latest]
         python: ["3.12", "3.13", "3.14"]
+        java: ["25"]
         include:
           - os: macos-latest
             python: "3.12"
+            java: "25"
           - os: windows-latest
             python: "3.12"
+            java: "25"
+          - os: ubuntu-latest
+            python: "3.12"
+            java: "26"
+          - os: ubuntu-latest
+            python: "3.12"
+            java: "27"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -57,6 +66,7 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           python-version: ${{ matrix.python }}
+          java-version: ${{ matrix.java }}
       - run: uv run --locked pytest -q
 
   test-sphinx:

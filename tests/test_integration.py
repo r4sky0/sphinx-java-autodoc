@@ -527,6 +527,16 @@ def test_read_model_and_safe_generation(model, tmp_path):
         extract([SOURCES], [tmp_path / "absent.jar"], tmp_path / "cache")
 
 
+@pytest.mark.parametrize("version", ["24.0.2", "28", "28-ea"])
+def test_unsupported_jdk(tmp_path, monkeypatch, version):
+    monkeypatch.setattr(
+        "sphinx_java_autodoc.extractor.run", lambda args: f"java.version = {version}"
+    )
+    with pytest.raises(ExtensionError, match="JDK 25, 26 or 27 is required") as error:
+        extract([SOURCES], [], tmp_path / "cache")
+    assert f"found {version}" in str(error.value)
+
+
 @pytest.mark.parametrize("release", ["17", "21", "25"])
 def test_source_release_levels(tmp_path, release):
     root = extract([SOURCES], [], tmp_path / "cache", release=release).root

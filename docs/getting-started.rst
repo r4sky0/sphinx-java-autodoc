@@ -18,9 +18,9 @@ Use traditional Javadoc comments; see :doc:`javadoc-support`. JPMS
 Install the extension
 ---------------------
 
-You need Python 3.12+ and JDK 25 for extraction, even if your library targets an
-older Java release. Check that ``java -version``, ``javac -version`` and
-``javadoc --version`` report JDK 25. The extension installs a compatible Sphinx.
+Install Python 3.12+ and a full JDK 25, 26 or 27 from your preferred vendor.
+Check that ``java -version``, ``javac -version`` and ``javadoc --version`` report
+the same version. Installing the extension also installs a compatible Sphinx.
 
 .. code-block:: console
 
@@ -44,13 +44,15 @@ have one:
    java_visibility = "public"
 
 - ``java_sources`` is relative to ``conf.py``.
-- ``java_release`` is your library's target release; omitted, the JDK default applies.
+- ``java_release = "17"`` tells the compiler to use Java 17 syntax and APIs.
+  Set it to your library's target release or omit it to use the JDK default.
 - ``java_generate`` writes an index, package pages and type pages to ``docs/api/``.
 - ``java_visibility = "public"`` documents the public API; ``"protected"`` adds
   extension points for subclass authors.
 
-If JDK 25 is not on ``PATH``, add ``java_jdk = "/path/to/jdk-25"``. If your sources
-depend on other libraries, see :doc:`build-integration`.
+To select a JDK without changing ``PATH``, add ``java_jdk = "/path/to/jdk-27"``.
+Use the JDK home directory that contains ``bin/``.
+If your sources depend on other libraries, see :doc:`build-integration`.
 
 Add the API to your navigation
 ------------------------------
