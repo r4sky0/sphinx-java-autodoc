@@ -1,13 +1,20 @@
-Publish your Java library with Sphinx
-=====================================
+.. _publish-your-java-library-with-sphinx:
 
-``sphinx-java-autodoc`` generates an API reference from Java source and Javadoc.
-Publish it alongside your guides in one searchable Sphinx site.
+Generate Java API docs with Sphinx
+==================================
+
+``sphinx-java-autodoc`` turns Java source and Javadoc comments into searchable
+API pages. Link to individual methods from your guides and publish both
+together.
+
+:doc:`Build your first site <getting-started>` ·
+:doc:`Explore Commons Lang <showcase>`
 
 From Java to Sphinx
 -------------------
 
-See how the ``@return`` tag in :java:type:`demo.Mode` becomes a Returns field.
+Sphinx turns the ``@return`` tag in :java:type:`demo.Mode` into a **Returns**
+field. Edit the comment in Java and rebuild to update the page.
 
 .. literalinclude:: ../examples/standalone/src/demo/Mode.java
    :language: java
@@ -18,37 +25,31 @@ See how the ``@return`` tag in :java:type:`demo.Mode` becomes a Returns field.
 .. java:automethod:: demo.Mode#isFast()
    :no-index:
 
-Explore the :doc:`feature gallery <gallery/index>`, :doc:`compare tools
-<alternatives>` or browse the :doc:`Apache Commons Lang showcase <showcase>`.
-
 Build your own site
 -------------------
 
-1. :doc:`getting-started` from your sources.
-2. :doc:`guide` that links into the reference.
-3. :doc:`build-integration` from CI.
+1. :doc:`Generate a page for Mode <getting-started>` with Python 3.12+ and JDK 25, 26 or 27.
+2. :doc:`Link to isFast() from a guide <guide>`.
+3. :doc:`Add your library's dependencies <build-integration>` and :doc:`publish the site <publish>`.
 
-Use JDK 25, 26 or 27 for extraction, even for Java 17 or 21 targets.
-The extractor never downloads dependencies or runs application code or
-annotation processors. See :doc:`compatibility`.
-
-.. toctree::
-   :caption: Evaluate
-   :hidden:
-   :maxdepth: 1
-
-   showcase
-   gallery/index
-   alternatives
+You can target Java 17 or 21 with a newer JDK. See :doc:`compatibility` for
+tested versions and :doc:`alternatives` to compare tools.
 
 .. toctree::
-   :caption: Adopt
+   :caption: Get started
    :hidden:
    :maxdepth: 1
 
    getting-started
    guide
+
+.. toctree::
+   :caption: Build and publish
+   :hidden:
+   :maxdepth: 1
+
    build-integration
+   publish
 
 Further reading
 ---------------
@@ -57,14 +58,22 @@ Further reading
    :caption: Reference
    :maxdepth: 1
 
-   usage
+   Settings, directives and roles <usage>
    javadoc-support
    compatibility
    troubleshooting
 
 .. toctree::
+   :caption: Examples
+   :maxdepth: 1
+
+   showcase
+   gallery/index
+   alternatives
+
+.. toctree::
    :caption: Project
    :maxdepth: 1
 
-   performance
    design
+   performance

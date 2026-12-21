@@ -1,7 +1,14 @@
-Configuration reference
-=======================
+.. _configuration-reference:
 
-For a first build, see :doc:`getting-started`.
+Configuration, directives and roles
+===================================
+
+Use :ref:`settings <sphinx-configuration>` to choose which Java sources to
+document, :ref:`directives <java-directives>` to display declarations and
+:ref:`roles <java-roles>` to link to them. For a first build, see
+:doc:`getting-started`.
+
+.. _sphinx-configuration:
 
 Sphinx configuration
 --------------------
@@ -52,18 +59,24 @@ source directory as its base.
      - Pre-extracted XML model; excludes ``java_sources``.
    * - ``java_external_javadoc``
      - ``{}``
-     - Package prefixes mapped to external Javadoc roots; see below.
+     - Package prefixes mapped to :ref:`external Javadoc roots <external-javadoc>`.
    * - ``java_maximum_signature_line_length``
      - ``None``
      - Signatures longer than this put each parameter on its own line. Unset uses
        Sphinx's ``maximum_signature_line_length``.
 
-Empty or missing source roots and missing classpath entries are errors.
+Every source root must exist and contain Java sources. Each classpath
+entry must exist.
 For intersphinx links alone, omit ``java_sources`` and ``java_model``.
 No JDK is required.
 
+.. _java-directives:
+
 Directives
 ----------
+
+Use ``java:autoclass`` for a type and its members. This example selects one
+overload and a field. See :doc:`gallery/directives` for rendered examples.
 
 .. code-block:: rst
 
@@ -101,6 +114,9 @@ follow the remaining declaration.
 Unknown entries trigger ``java.summary``. Members show declared parameters.
 Methods and fields have a separate column for modifiers and type, such as
 ``static <L, R> Pair<L, R>``. Generated pages use these directives.
+On narrow screens each summary stacks the type, name and description.
+If a section contains only one member and it has no description, the
+generated page skips the summary and shows the declaration directly.
 
 What gets documented
 --------------------
@@ -113,15 +129,22 @@ What gets documented
   Other inherited methods stay on the ancestor's page.
 - Overrides identify their origin, for example "Specified by: ``convert`` in
   interface ``Transformer``" or "Overrides: ``hashCode`` in class ``Object``".
-- Nested types get separate pages.
+- Nested types get separate pages. Records list components separately from
+  fields. Use ``java:field`` to link to a component and ``java:method`` for its
+  accessor.
 - References preserve Unicode spelling. If normalization would change a
   package or type name, generated filenames escape non-ASCII characters
   to keep distinct declarations on separate pages.
 - Signatures show only ``@Documented`` annotations, omitting ``@Override``
   and ``@SuppressWarnings``.
 
+.. _java-roles:
+
 Roles
 -----
+
+Use these roles in a guide to link to an existing declaration. The fourth
+example links to the constructor with no parameters.
 
 .. code-block:: rst
 
@@ -134,7 +157,9 @@ Roles
 
 ``java:obj`` accepts any kind. Fully qualify targets and use ``<init>`` for
 constructors. Overloads require erased, fully qualified parameter types.
-Omitting the parameters of an overloaded method triggers a warning.
+For example, write ``java.util.List`` for a parameter declared as
+``List<String> values``. Omit the type arguments and the parameter name.
+Omitting the entire parameter list for an overloaded method triggers a warning.
 If a field and method share a name, select one with ``java:field`` or
 ``java:method``.
 

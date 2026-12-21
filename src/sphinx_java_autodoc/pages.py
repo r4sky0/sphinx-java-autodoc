@@ -78,8 +78,17 @@ def plan_pages(root, visibility: str) -> dict[str, str]:
             members = [m for m in t.findall("member") if visible(m, visibility)]
             for group, found in grouped(members).items():
                 symbols = [m.get("id") for m in found]
-                directive = "autofield" if group == "field" else "automethod"
-                page += heading(MEMBER_GROUPS[group], "-") + summary_table(symbols)
+                directive = (
+                    "autofield"
+                    if group in {"field", "record_component"}
+                    else "automethod"
+                )
+                page += heading(MEMBER_GROUPS[group], "-")
+                if (
+                    len(found) > 1
+                    or found[0].find("doc/part[@kind='body']") is not None
+                ):
+                    page += summary_table(symbols)
                 page += "".join(f".. java:{directive}:: {s}\n\n" for s in symbols)
             pages[typefile + ".rst"] = MARKER + page
         pages[filename + ".rst"] = MARKER + body

@@ -3,7 +3,7 @@ Directives in your own pages
 
 These reStructuredText directives embed Java documentation in your guides.
 Use ``:no-index:`` for declarations with generated pages.
-See :doc:`../usage` for all options.
+See :ref:`java-directives` for the options.
 
 A single member
 ---------------

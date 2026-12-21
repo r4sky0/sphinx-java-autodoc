@@ -1,9 +1,9 @@
 Supported Javadoc
 =================
 
-Sphinx renders traditional Javadoc as native nodes. It never interprets
-comments as reStructuredText or inserts raw HTML. For warnings, see
-:doc:`troubleshooting`.
+Write traditional ``/** ... */`` comments. Sphinx formats them with the same
+styles as your guides. See :doc:`gallery/comments` for examples and
+:doc:`troubleshooting` for warnings about unsupported markup.
 
 Tags and HTML
 -------------
@@ -52,8 +52,9 @@ Tables
 Sphinx uses ``<caption>`` as the title and ``<thead>`` or leading all-``<th>``
 rows as headers. Tables support ``colspan``, ``rowspan``, omitted end tags
 and nested content. The theme controls styling, so the extension ignores
-style attributes. Other unsupported attributes trigger warnings. Wide tables
-scroll horizontally.
+style attributes. Other unsupported attributes trigger warnings. Long identifiers
+in table cells can wrap. If the table still exceeds the available width,
+scroll horizontally within the table.
 
 Inherited documentation
 -----------------------

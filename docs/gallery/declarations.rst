@@ -36,8 +36,8 @@ Both bounds on ``T`` and the wildcard in ``List<? extends T>`` remain visible.
 Records
 -------
 
-``@param`` documents each record component. Generated accessors appear
-as members.
+``@param`` documents each record component. Look for ``x`` under **Record
+components** and its accessor ``x()`` under **Methods**.
 
 .. literalinclude:: ../../examples/standalone/src/demo/Point.java
    :language: java

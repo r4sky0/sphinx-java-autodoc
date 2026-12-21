@@ -1,7 +1,9 @@
 Troubleshooting
 ===============
 
-Missing pages often follow a compiler or extraction error. Fix that error first.
+Start with the first compiler or extraction error. A failed extraction
+can leave Sphinx without the declarations it needs to build pages and
+resolve links. After each fix, repeat the command that failed.
 
 The build cannot find a supported JDK
 -------------------------------------
@@ -14,13 +16,27 @@ If any tool is missing or reports the wrong version, select the JDK explicitly.
 * On the CLI, pass ``--jdk /path/to/jdk-27``.
 
 Point to the directory containing ``bin/``. ``java_release`` only sets the target.
+Check that extraction starts with the selected JDK.
 
 The compiler reports a missing package or symbol
 ------------------------------------------------
 
-Generate sources first. Add the missing JAR or class directory to
-``java_classpath`` relative to ``conf.py``. Avoid wildcards.
-See :doc:`build-integration`.
+Check where the missing type comes from.
+
+- For generated code, run the generator and add its output to ``java_sources``.
+- For a dependency, add the JAR or class directory to ``java_classpath``
+  relative to ``conf.py``. List each entry explicitly.
+
+See :doc:`build-integration` for Maven and Gradle. Rebuild and check that
+the missing type now appears in the affected signature.
+
+Sphinx cannot resolve java.lang.String
+--------------------------------------
+
+If compilation succeeded but ``-n`` reports a missing ``java:type`` target,
+check ``java_external_javadoc``. Add the :ref:`JDK mapping <external-javadoc>`
+to ``conf.py`` and rebuild. Follow the ``String`` link in the signature to
+verify that it opens the correct JDK reference.
 
 A type, member or link is missing
 ---------------------------------
@@ -30,13 +46,17 @@ A type, member or link is missing
 - Look for inherited methods on the declaring type unless overridden.
 - Fully qualify role targets and include parameter types for overloads, as in
   ``org.apache.commons.lang3.StringUtils#abbreviate(java.lang.String,int)``.
-  Separate ``:members:`` entries with semicolons. See :doc:`usage`.
+  Separate ``:members:`` entries with semicolons. See :ref:`java-roles`.
+
+Rebuild and follow the link. Check that the parameter types match the
+overload you intended.
 
 An excerpt produces duplicate-documentation warnings
 ----------------------------------------------------
 
-If the type has a generated page, add ``:no-index:`` to the guide's
-``java:autoclass`` directive.
+Check whether the same declaration already has a generated page. If it
+does, add ``:no-index:`` to the directive in the guide. After rebuilding,
+links should still open the generated page. See :doc:`guide`.
 
 Comments are incomplete or produce warnings
 -------------------------------------------
@@ -72,4 +92,6 @@ rebuild to regenerate the page.
 A removed type still has an HTML page
 -------------------------------------
 
-Sphinx retains old HTML. Publish from a clean output directory.
+Sphinx retains old HTML. Build into a new output directory and confirm
+that the removed page is absent. Publish that directory instead of
+copying files over the old site.

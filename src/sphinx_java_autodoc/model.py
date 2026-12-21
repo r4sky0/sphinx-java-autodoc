@@ -13,6 +13,7 @@ from sphinx.errors import ExtensionError
 # Member groups in display order, as section headings of generated type pages.
 MEMBER_GROUPS = {
     "constructor": "Constructors",
+    "record_component": "Record components",
     "field": "Fields and constants",
     "method": "Methods",
 }
@@ -183,7 +184,7 @@ def visible(element: ET.Element, visibility: str) -> bool:
 
 def member_group(member: ET.Element) -> str:
     kind = member.get("kind")
-    return kind if kind in {"constructor", "method"} else "field"
+    return kind if kind in MEMBER_GROUPS else "field"
 
 
 def grouped(members) -> dict[str, list[ET.Element]]:

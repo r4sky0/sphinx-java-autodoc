@@ -4,8 +4,10 @@ Links
 Roles in your pages
 -------------------
 
-Fully qualify names. Use erased parameter types for overloads and
-``<init>`` for constructors.
+To link to one overload, include its parameter types. For instance, use
+``java.lang.String`` to select the text overload of ``convert``. Put a short
+label before the target in angle brackets. See :ref:`java-roles` for
+constructors and generic parameters.
 
 .. list-table::
    :header-rows: 1
