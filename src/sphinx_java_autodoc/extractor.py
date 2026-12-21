@@ -17,7 +17,7 @@ from sphinx.errors import ExtensionError
 
 from .model import Model, qualified_name, read_model
 
-VERSION = "0.8.1"  # x-release-please-version
+VERSION = "0.8.2"  # x-release-please-version
 DOCLET = Path(__file__).parent / "java" / "SphinxDoclet.java"
 # The JVM announces options from variables such as JAVA_TOOL_OPTIONS on stderr.
 JVM_NOTICE = re.compile(r"(NOTE: )?Picked up \w+:")
