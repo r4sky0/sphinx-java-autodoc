@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.2](https://github.com/r4sky0/sphinx-java-autodoc/compare/v0.8.1...v0.8.2) (2026-12-21)
+
+
+### Fixes
+
+* improve mobile Java API rendering and the first-build tutorial ([#100](https://github.com/r4sky0/sphinx-java-autodoc/issues/100)) ([6bcf88e](https://github.com/r4sky0/sphinx-java-autodoc/commit/6bcf88e2ab80bf2904eec0e7929fa1b78d3d81b3))
+
 ## [0.8.1](https://github.com/r4sky0/sphinx-java-autodoc/compare/v0.8.0...v0.8.1) (2026-12-20)
 
 
