@@ -114,6 +114,13 @@ def main():
                     assert 'Labelled "widget"' in table.inner_text()
                     wrapper = page.locator(".java-table-wrapper")
                     assert wrapper.bounding_box()["width"] <= width
+                    cells = page.locator("#methods table.java tr").first.locator("td")
+                    assert cells.count() == 3
+                    offsets = cells.evaluate_all("cells => cells.map(c => c.offsetTop)")
+                    if width == 390:
+                        assert offsets[0] < offsets[1] < offsets[2], theme
+                    else:
+                        assert len(set(offsets)) == 1, theme
                     api_width = page.evaluate("document.documentElement.scrollWidth")
                     page.screenshot(
                         path=str(output / f"{theme}-{width}.png"), full_page=True
@@ -127,9 +134,9 @@ def main():
                             "page_overflow": api_width > width + 1,
                         }
                     )
-                    # Classic has a fixed minimum width, and some themes overflow on phones
-                    # for native objects too; Java content must not add to that.
-                    assert api_width <= max(width, theme_width) + 1, (
+                    # Only Classic needs its fixed minimum width.
+                    limit = max(width, theme_width) if theme == "classic" else width
+                    assert api_width <= limit + 1, (
                         f"Java content adds page overflow: {theme} at {width}px"
                     )
                     page.goto(base + "/index.html")

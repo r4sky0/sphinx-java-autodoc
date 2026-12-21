@@ -1,75 +1,88 @@
-Generate your API pages
-=======================
+.. _generate-your-api-pages:
 
-Build a local site with one page per Java type. Run commands from the
-project root, shown here as ``my-library/``.
+Build your first API pages
+==========================
 
-.. code-block:: text
+Build a local site for a Java enum and check that its Javadoc appears on
+the generated page. This example needs no Maven or Gradle project.
 
-   my-library/
-     src/main/java/
-     docs/
-       conf.py
-       index.rst
-
-Keep any ``package-info.java`` files with your sources. Use
-:doc:`traditional Javadoc comments <javadoc-support>`.
-``module-info.java`` and Lombok-like transformations are unsupported.
-
-.. rst-class:: lumina-steps
+Start in an empty directory called ``my-library``. Run all commands there.
+Use Python 3.12 or later and a full JDK 25, 26 or 27. Check that
+``java -version``, ``javac -version`` and ``javadoc --version`` report the same
+JDK. If they differ, :doc:`select a JDK explicitly <troubleshooting>`.
 
 Install the extension
 ---------------------
 
-Install Python 3.12+ and a full JDK 25, 26 or 27. Check that ``java -version``,
-``javac -version`` and ``javadoc --version`` agree. The extension installs Sphinx.
+Create a virtual environment to keep the documentation tools local to this
+project. The extension installs Sphinx.
 
 .. tab-set::
 
-   .. tab-item:: uv
-      :sync: uv
+   .. tab-item:: macOS and Linux
 
       .. code-block:: shell
 
-         uv add sphinx-java-autodoc
-
-   .. tab-item:: pip
-      :sync: pip
-
-      Activate your virtual environment first.
-
-      .. code-block:: shell
-
+         python3 -m venv .venv
+         source .venv/bin/activate
          python -m pip install sphinx-java-autodoc
+
+   .. tab-item:: Windows PowerShell
+
+      .. code-block:: powershell
+
+         py -m venv .venv
+         .\.venv\Scripts\Activate.ps1
+         python -m pip install sphinx-java-autodoc
+
+Add a Java source file
+----------------------
+
+Create the directories and files below. The package name ``demo`` matches
+the directory containing ``Mode.java``.
+
+.. code-block:: text
+
+   my-library/
+     src/main/java/demo/Mode.java
+     docs/
+       conf.py
+       index.rst
+
+Save this enum in ``src/main/java/demo/Mode.java``.
+
+.. literalinclude:: ../examples/standalone/src/demo/Mode.java
+   :language: java
 
 Point Sphinx at your sources
 ----------------------------
 
-In ``docs/conf.py``, add ``sphinx_java_autodoc`` to ``extensions`` and
-configure your sources.
+Save the following settings in ``docs/conf.py``.
 
 .. code-block:: python
 
    project = "My Java library"
    extensions = ["sphinx_java_autodoc"]
    java_sources = ["../src/main/java"]
-   java_release = "17"
    java_generate = "api"
-   java_visibility = "public"
+   java_external_javadoc = {
+       "java": "https://docs.oracle.com/en/java/javase/25/docs/api/{module}/",
+   }
 
-- ``java_sources`` resolves relative to ``conf.py``.
-- ``java_release`` selects Java 17 syntax and APIs here. Set your target
-  release or omit it for the JDK default.
-- ``java_generate`` writes the index, package pages and type pages to ``docs/api/``.
-- Use ``java_visibility = "protected"`` to include protected members too.
+Sphinx resolves ``java_sources`` from the directory containing ``conf.py``.
+The extension writes the API index, packages and types to ``docs/api/``.
+Keep handwritten pages outside that directory.
 
-To select a JDK without changing ``PATH``, set ``java_jdk = "/path/to/jdk-27"``
-to the directory containing ``bin/``. For dependencies, see :doc:`build-integration`.
+The compiler adds a method called ``valueOf(String)`` to every enum.
+``java_external_javadoc`` lets Sphinx link ``String`` to the JDK reference.
+Use a Javadoc URL that covers your target release.
 
 Add the API to your navigation
 ------------------------------
 
-Create ``docs/index.rst``, or add ``api/index`` to its existing toctree:
+Save this home page in ``docs/index.rst``. The ``toctree`` directive tells
+Sphinx which pages to include in the navigation. The first build creates
+``api/index.rst`` for you.
 
 .. code-block:: rst
 
@@ -84,27 +97,32 @@ Create ``docs/index.rst``, or add ``api/index`` to its existing toctree:
 Build the site
 --------------
 
-.. tab-set::
+.. code-block:: shell
 
-   .. tab-item:: uv
-      :sync: uv
+   sphinx-build -W --keep-going -n docs docs/_build/html
 
-      .. code-block:: shell
+Open ``docs/_build/html/index.html`` and follow **Java API** → **demo** →
+**Mode**. Under **Methods**, select **isFast()**. Its **Returns** field
+should say “true for fast mode”.
 
-         uv run sphinx-build -W --keep-going -n docs docs/_build/html
+The command checks references (``-n``) and treats warnings as errors (``-W``).
+If the build fails, look up the first diagnostic in :doc:`troubleshooting`.
 
-   .. tab-item:: pip
-      :sync: pip
+Next, :doc:`link to this method from a guide <guide>`.
 
-      .. code-block:: shell
+Use your own library
+--------------------
 
-         sphinx-build -W --keep-going -n docs docs/_build/html
+For an existing site, append ``"sphinx_java_autodoc"`` to ``extensions`` and
+add ``api/index`` to the existing toctree. Set ``java_sources`` to your source
+roots, including any ``package-info.java`` files.
 
-``-W`` treats warnings as errors. ``-n`` checks references. Open
-``docs/_build/html/index.html`` and follow **Java API** to a type.
-For build errors, see :doc:`troubleshooting`.
+- Set ``java_release = "17"`` for a Java 17 target. By default the extractor
+  uses the selected JDK's release.
+- Set ``java_visibility = "public"`` to omit protected declarations.
+- :doc:`Prepare dependencies and generated sources <build-integration>` before
+  building. Check :doc:`compatibility` for limits on modules and annotation
+  processing.
 
-Edit the Javadoc to change the reference. Keep guides outside ``docs/api/``.
-The extension refuses to overwrite edited or unowned files there.
-
-Next, :doc:`write a task guide <guide>`.
+If you already use uv with a ``pyproject.toml``, install the extension with
+``uv add sphinx-java-autodoc`` and prefix the build command with ``uv run``.

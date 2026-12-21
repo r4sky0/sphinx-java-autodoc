@@ -1,66 +1,73 @@
-Write a task guide
-==================
+.. _write-a-task-guide:
 
-Keep the method contract in Javadoc. In your guide, show which method solves
-the task and link to its parameters, return value and exceptions.
+Link a guide to a method
+========================
 
-Start with a task and its result
---------------------------------
+Use the site you built in :doc:`getting-started`. Add a guide that shows
+when to use :java:method:`Mode.isFast() <demo.Mode#isFast()>`. Keep the
+return value in Javadoc so readers can follow the link for details.
 
-This example uses :doc:`Apache Commons Lang <showcase>`.
+.. _start-with-a-task-and-its-result:
 
-.. topic:: Example guide: Shorten a title
+Write the guide
+---------------
 
-   Use :java:method:`abbreviate(String, int) <org.apache.commons.lang3.StringUtils#abbreviate(java.lang.String,int)>`
-   on :java:type:`StringUtils <org.apache.commons.lang3.StringUtils>` to cut text
-   from the end.
-
-   .. code-block:: java
-
-      String title = StringUtils.abbreviate("Now is the time for all good men", 15);
-      System.out.println(title); // Now is the t...
-
-   To keep a window around an offset instead, see
-   :java:method:`abbreviate(String, int, int) <org.apache.commons.lang3.StringUtils#abbreviate(java.lang.String,int,int)>`.
-
-Link readable names to exact targets
-------------------------------------
+Create ``docs/modes.rst`` with the following content.
 
 .. code-block:: rst
 
-   Use :java:method:`abbreviate(String, int) <org.apache.commons.lang3.StringUtils#abbreviate(java.lang.String,int)>`
-   on :java:type:`StringUtils <org.apache.commons.lang3.StringUtils>`.
+   Choose a processing mode
+   ========================
 
-Readers see the label. Fully qualify the target and the erased parameter
-types for overloads. See :doc:`usage` for other roles and
-:ref:`external-javadoc` for JDK links.
+   Use :java:field:`FAST <demo.Mode#FAST>` for quick processing or
+   :java:field:`CAREFUL <demo.Mode#CAREFUL>` for careful processing.
 
-Include a reference excerpt
----------------------------
+   To check the selected mode, call :java:method:`Mode.isFast() <demo.Mode#isFast()>`.
 
-To embed an excerpt, include the class in your extracted model.
-An intersphinx inventory supplies links only.
+.. _link-readable-names-to-exact-targets:
 
-.. code-block:: rst
-
-   .. java:autoclass:: org.apache.commons.lang3.StringUtils
-      :members: abbreviate(java.lang.String,int)
-      :no-index:
-
-``:no-index:`` avoids duplicating the generated page's target. Use a link
-if you don't need the full class description.
+The ``java:method`` role creates a link. Readers see ``Mode.isFast()``.
+The target inside angle brackets names the package, type and method.
+Use ``#`` between a type and its member.
 
 Add the guide to the site
 -------------------------
 
-Save the page as ``docs/shorten.rst`` and list it before the reference:
+In ``docs/index.rst``, add ``modes`` before ``api/index`` in the existing
+toctree. Keep both entries indented at the same level.
 
 .. code-block:: rst
 
    .. toctree::
       :maxdepth: 2
 
-      shorten
+      modes
       api/index
 
-Next, :doc:`add dependencies and publish <build-integration>`.
+From ``my-library/``, rebuild with the virtual environment active.
+
+.. code-block:: shell
+
+   sphinx-build -W --keep-going -n docs docs/_build/html
+
+Open ``docs/_build/html/index.html``, select **Choose a processing mode**
+and follow **Mode.isFast()**. The browser should jump to the method on
+the **Mode** page.
+
+Include a reference excerpt
+---------------------------
+
+To show the method and its Javadoc directly in the guide, append this
+directive to ``docs/modes.rst`` and rebuild.
+
+.. code-block:: rst
+
+   .. java:automethod:: demo.Mode#isFast()
+      :no-index:
+
+The generated page already defines the link target. ``:no-index:`` keeps
+the excerpt from registering a duplicate. Excerpts need the declaration in
+your extracted sources or XML. An intersphinx inventory supplies links only.
+
+See :doc:`links to overloaded methods <gallery/links>` and
+:doc:`other ways to embed API documentation <gallery/directives>`.

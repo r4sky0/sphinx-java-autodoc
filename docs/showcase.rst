@@ -1,5 +1,7 @@
-Example: Apache Commons Lang
-============================
+.. _example-apache-commons-lang:
+
+Apache Commons Lang
+===================
 
 Explore overloads, tables and JDK links in
 :java:type:`StringUtils <org.apache.commons.lang3.StringUtils>`.
@@ -17,8 +19,8 @@ The showcase uses about 260 unmodified source files from
 |showcase-version| (Apache License 2.0). This site is unaffiliated with
 the Apache Software Foundation.
 
-The showcase extends the :doc:`basic setup <getting-started>` with
-``java_external_javadoc`` for JDK links and ``sphinx.ext.linkcode`` for
+The showcase uses the :doc:`same JDK links as the tutorial <getting-started>`
+and adds ``sphinx.ext.linkcode`` for
 :ref:`GitHub links <source-links>` at the pinned commit. See the
 :doc:`feature gallery <gallery/index>` for individual features.
 

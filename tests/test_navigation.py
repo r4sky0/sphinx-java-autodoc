@@ -96,6 +96,16 @@ def test_type_pages_have_sections_with_summaries(site):
     assert {row[-2]: row[-4] for row in fields}["LABEL"] == "static final String"
 
 
+def test_record_components_and_single_undocumented_constructor(site):
+    path = site / "api/type-demo.Point.html"
+    page = parse(path)
+    assert page.headings == ["Constructors", "Record components", "Methods"]
+    components, methods = page.tables
+    assert {row[-2] for row in components} == {"at", "x"}
+    assert any(row[-2] == "x()" for row in methods)
+    assert anchor("demo.Point#<init>(int,java.time.Instant)") in path.read_text()
+
+
 def test_type_pages_are_titled_without_the_package(site):
     for page, title in [
         ("demo.Widget", "Widget"),

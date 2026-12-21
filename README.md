@@ -28,18 +28,25 @@ target release, such as Java 17 or 21. See
 
 ## Quick start
 
+For a new site, follow the [first-build tutorial](https://r4sky0.github.io/sphinx-java-autodoc/getting-started.html).
+If your Sphinx site already uses uv, run this beside `pyproject.toml`.
+
 ```sh
 uv add sphinx-java-autodoc
 ```
 
-In `docs/conf.py`:
+Add the extension to your existing `extensions` list in `docs/conf.py`.
+This example targets Java 17 and links JDK types to the Java 17 reference.
 
 ```python
-extensions = ["sphinx_java_autodoc"]
+extensions.append("sphinx_java_autodoc")
 java_sources = ["../src/main/java"]
 java_release = "17"
 java_generate = "api"
 java_visibility = "public"
+java_external_javadoc = {
+    "java": "https://docs.oracle.com/en/java/javase/17/docs/api/{module}/",
+}
 ```
 
 Add `api/index` to the toctree in `docs/index.rst`, then build:
@@ -48,9 +55,10 @@ Add `api/index` to the toctree in `docs/index.rst`, then build:
 uv run sphinx-build -W --keep-going -n docs docs/_build/html
 ```
 
-Next: [the first-build walkthrough](https://r4sky0.github.io/sphinx-java-autodoc/getting-started.html),
-[writing guides](https://r4sky0.github.io/sphinx-java-autodoc/guide.html),
-[dependencies and CI](https://r4sky0.github.io/sphinx-java-autodoc/build-integration.html) and the
+Open `docs/_build/html/index.html` and follow **Java API** to a type.
+See [writing guides](https://r4sky0.github.io/sphinx-java-autodoc/guide.html),
+[dependencies](https://r4sky0.github.io/sphinx-java-autodoc/build-integration.html),
+[publishing](https://r4sky0.github.io/sphinx-java-autodoc/publish.html) and the
 [configuration reference](https://r4sky0.github.io/sphinx-java-autodoc/usage.html).
 
 ## Development

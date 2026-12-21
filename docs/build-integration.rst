@@ -1,19 +1,27 @@
-Add dependencies and publish
+.. _add-dependencies-and-publish:
+
+Build with Java dependencies
 ============================
 
-Prepare the compiler's inputs before extraction. The extension never invokes
+If a Java file imports a class from another library, the compiler needs that
+library on its classpath. Build your project first. The extension never invokes
 Maven, Gradle or annotation processors and never downloads dependencies.
 
 Choose where extraction runs
 ----------------------------
 
 - **During the Sphinx build**, set ``java_sources`` and ``java_classpath``
-  in ``conf.py``. The builder needs JDK 25, 26 or 27.
+  in ``docs/conf.py``. Choose this path if the machine running Sphinx has
+  JDK 25, 26 or 27 and access to your sources.
 - **Before Sphinx**, run ``sphinx-java-autodoc`` in the Java build.
-  Pass the XML via ``java_model`` to run Sphinx without a JDK.
+  :ref:`Pass the XML to Sphinx <extract-before-sphinx>` if the documentation
+  builder has no JDK.
 
 Dependencies and generated sources
 ----------------------------------
+
+For extraction during the Sphinx build, adapt these settings in
+``docs/conf.py``. Keep only directories and files that exist in your project.
 
 .. code-block:: python
 
@@ -34,119 +42,84 @@ Dependencies and generated sources
   generating pages. Changes to these sources invalidate the cache.
 - Generate sources first. The extractor skips Lombok-like AST transformations.
 
+Rebuild Sphinx. If the compiler still reports missing symbols, check the
+:doc:`path to the missing class <troubleshooting>`.
+
+Maven
+-----
+
+To extract before Sphinx, use Maven's
+`dependency plugin <https://maven.apache.org/plugins/maven-dependency-plugin/build-classpath-mojo.html>`_
+to write the compile classpath. Run this in the module containing ``pom.xml``.
+
+.. code-block:: shell
+
+   mvn -DskipTests compile \
+     org.apache.maven.plugins:maven-dependency-plugin:3.11.0:build-classpath \
+     -Dmdep.includeScope=compile -Dmdep.outputFile=target/classpath.txt
+
+Check ``target/classpath.txt`` for your JARs, then :ref:`extract the XML <extract-before-sphinx>`.
+
+Gradle
+------
+
+For a Java project using Groovy, add this task to ``build.gradle``.
+
+.. literalinclude:: ../examples/gradle/build.gradle
+   :language: groovy
+   :start-at: tasks.register('writeJavaAutodocClasspath')
+
+Run ``gradle classes writeJavaAutodocClasspath`` in that project. Check
+``build/java-autodoc-classpath.txt`` for your JARs.
+
+.. _extract-before-sphinx:
+
 Extract before Sphinx
 ---------------------
 
-Run from the project root with a supported JDK on ``PATH`` or add
-``--jdk /path/to/jdk-27``. This example targets Java 17.
+After creating a classpath file with Maven or Gradle, run the following
+command from the directory containing ``src/main/java``. Use JDK 25, 26 or 27
+on ``PATH`` or add ``--jdk /path/to/jdk-27``. This example targets Java 17.
+Use ``target/classpath.txt`` for Maven or ``build/java-autodoc-classpath.txt``
+for Gradle. Omit ``--classpath-file`` if you have no dependencies.
 
 .. code-block:: console
 
    sphinx-java-autodoc src/main/java --release 17 --warnings-as-errors \
-     --classpath-file build/classpath.txt --cache build/java-cache -o build/api.xml
+     --classpath-file target/classpath.txt --cache build/java-cache -o build/api.xml
+
+If you document generated Java files, list their source directories after
+``src/main/java``. Check that extraction succeeds before using ``build/api.xml``.
+Failed compilation or strict checks leave the previous file intact.
 
 In ``docs/conf.py``, replace ``java_sources`` with ``java_model``.
-Rerun extraction after source changes. Sphinx reads only the XML, and failed
-compilation or strict checks leave the previous file intact.
+Keep your other extensions and settings.
+Sphinx reads only the XML, so rerun extraction after source changes.
 
 .. code-block:: python
 
-   extensions = ['sphinx_java_autodoc']
    java_model = '../build/api.xml'
    java_generate = 'api'
+
+Rebuild the site and open a type that uses the dependency. Check the
+method signature and any inherited comments.
 
 CLI paths resolve from the working directory. ``--classpath`` uses the platform
 path separator. Repeat ``--sourcepath`` and ``--exclude-package`` as needed.
 ``--encoding`` matches ``java_encoding``.
 
-Maven
------
+.. dropdown:: Run the examples in the sphinx-java-autodoc repository
 
-Use Maven's
-`dependency plugin <https://maven.apache.org/plugins/maven-dependency-plugin/build-classpath-mojo.html>`_
-to write the compile classpath. Run this example from the repository root.
+   From the repository root, run ``uv run --locked python tests/build_tools_check.py``
+   to check both builds. See :doc:`compatibility` for tested versions.
 
-.. code-block:: console
-
-   mvn -f examples/maven/pom.xml -DskipTests compile \
-     org.apache.maven.plugins:maven-dependency-plugin:3.11.0:build-classpath \
-     -Dmdep.includeScope=compile -Dmdep.outputFile=target/classpath.txt
-   sphinx-java-autodoc examples/standalone/src examples/build-consumer/src \
-     examples/maven/target/generated-sources/java-autodoc \
-     --classpath-file examples/maven/target/classpath.txt \
-     -o build/maven-api.xml --cache build/java-cache --warnings-as-errors
-
-For your project, use ``src/main/java`` and your generated-source directories.
-
-Gradle
-------
-
-Write ``sourceSets.main.compileClasspath.asPath`` to a UTF-8 file.
-See ``writeJavaAutodocClasspath`` in ``examples/gradle/build.gradle``.
-
-.. code-block:: console
-
-   gradle -p examples/gradle classes writeJavaAutodocClasspath
-   sphinx-java-autodoc examples/standalone/src examples/build-consumer/src \
-     examples/gradle/build/generated/sources/java-autodoc \
-     --classpath-file examples/gradle/build/java-autodoc-classpath.txt \
-     -o build/gradle-api.xml --cache build/java-cache --warnings-as-errors
-
-Run ``uv run --locked python tests/build_tools_check.py`` to check both
-fixtures. See :doc:`compatibility` for tested versions.
+.. _publish-the-site-from-ci:
 
 Publish the site from CI
 ------------------------
 
-Set **Pages → Source** to **GitHub Actions**. Save this workflow as
-``.github/workflows/docs.yml`` to publish on pushes to ``main``.
-
-.. code-block:: yaml
-
-   name: Documentation
-   on:
-     push:
-       branches: [main]
-
-   permissions:
-     contents: read
-
-   jobs:
-     build:
-       runs-on: ubuntu-latest
-       steps:
-         - uses: actions/checkout@v7
-           with:
-             persist-credentials: false
-         - uses: actions/setup-java@v6
-           with:
-             distribution: temurin
-             java-version: "25"
-         - uses: actions/setup-python@v7
-           with:
-             python-version: "3.12"
-         - run: python -m pip install sphinx-java-autodoc
-         # Prepare java_classpath inputs and generated sources here.
-         - run: sphinx-build -W --keep-going -n docs docs/_build/html
-         - uses: actions/upload-pages-artifact@v5
-           with:
-             path: docs/_build/html
-
-     deploy:
-       needs: build
-       runs-on: ubuntu-latest
-       permissions:
-         pages: write
-         id-token: write
-       environment:
-         name: github-pages
-         url: ${{ steps.deployment.outputs.page_url }}
-       steps:
-         - id: deployment
-           uses: actions/deploy-pages@v5
-
-Clean builds prevent stale pages. This workflow passed ``actionlint``
-but hasn't run in another repository.
+Once your local build succeeds, :doc:`publish to GitHub Pages <publish>`
+from a clean output directory.
 
 Caching and parallel builds
 ---------------------------
@@ -158,20 +131,9 @@ Each build hashes source and dependency contents, options, the JDK and
 extension version. Even with unchanged timestamps, a change triggers full
 extraction and a reread of every Sphinx document.
 
-Use ``sphinx-build -j`` for parallelism. Give separate Sphinx processes
+Use ``sphinx-build -j auto`` for parallelism. Give separate Sphinx processes
 their own generated-page directories.
 
-Run the doclet directly
------------------------
+.. _run-the-doclet-directly:
 
-Running the doclet directly bypasses Python's cache and safeguards.
-``--sphinx-exclude`` accepts comma-separated package names.
-
-.. code-block:: console
-
-   python -c "from sphinx_java_autodoc.extractor import DOCLET; print(DOCLET)"
-   javac -proc:none -encoding UTF-8 -d build/doclet /printed/path/SphinxDoclet.java
-   javadoc -quiet -encoding UTF-8 -protected \
-     -doclet sphinxjava.SphinxDoclet -docletpath build/doclet \
-     --sphinx-output build/api.xml -sourcepath src/main/java \
-     -classpath lib/dependency.jar com.example
+For the underlying JDK commands, see :ref:`direct-doclet`.

@@ -6,7 +6,7 @@ version only. Any vendor or patch release qualifies.
 
 The target can be older. With JDK 27 on ``PATH``, ``java_release = "17"``
 checks Java 17 syntax and APIs while JDK 27 runs extraction.
-:doc:`Extract before Sphinx <build-integration>` to run Sphinx without a JDK.
+:ref:`Extract before Sphinx <extract-before-sphinx>` to run Sphinx without a JDK.
 
 Requirements and tested versions
 --------------------------------

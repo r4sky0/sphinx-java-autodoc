@@ -1,28 +1,53 @@
-/* Sphinx's nowrap tokens can exceed the viewport for qualified Java signatures. */
-dl.java .pre {
+/* Long identifiers in prose and signatures must fit the content column. */
+dl.java,
+table.java.autosummary {
+    overflow-wrap: anywhere;
+}
+
+table.java.autosummary td {
+    white-space: normal;
+}
+
+dl.java .pre,
+table.java.autosummary .pre {
     white-space: normal;
     overflow-wrap: anywhere;
 }
 
-/* Wide Javadoc tables scroll within the content column instead of the page. */
+/* Keep wide Javadoc tables scrollable without widening the page. */
 .java-table-wrapper {
     max-width: 100%;
     overflow-x: auto;
 }
 
-/* Code in table cells stays whole; the table scrolls instead. */
-table.java-table code .pre {
-    white-space: pre;
-    overflow-wrap: normal;
-}
-
-/* Java summaries: names wrap between parameters, and anywhere on small screens. */
-table.java.autosummary .pre {
-    white-space: normal;
-}
-
 @media (max-width: 600px) {
+    /* A label and its description may each need the full line. */
+    dl.java dl.field-list,
+    .rst-content dl.java dl.field-list {
+        display: block;
+    }
+
+    /* Keep the type, signature and description together on narrow screens. */
+    table.java.autosummary,
+    table.java.autosummary tbody,
+    table.java.autosummary tr,
     table.java.autosummary td {
-        overflow-wrap: anywhere;
+        display: block;
+        width: auto;
+    }
+
+    table.java.autosummary tr {
+        padding: 0.6rem;
+        border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+    }
+
+    table.java.autosummary td {
+        text-align: left;
+        padding: 0.1rem;
+        border: 0;
+    }
+
+    table.java.autosummary td p {
+        margin: 0;
     }
 }
